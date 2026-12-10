@@ -1,0 +1,16 @@
+# Datasets, derived pose predictions, videos, and pretrained weights
+/data/
+/videos_160_body17_rtmpose_x_384x288_whole_image/
+/weights/
+
+# Training artifacts and local caches
+/code/run_ablation/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+
+# Temporary outputs
+*.log
+*.tmp
