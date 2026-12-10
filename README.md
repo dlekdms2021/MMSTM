@@ -51,6 +51,8 @@ weights/
 
 평가만 실행할 때는 추가로 `code/run_ablation/<stage>/fold_1..4/best.pt`가 필요하다. 학습을 실행하면 `run_ablation/` 아래에 체크포인트와 평가 결과가 생성된다.
 
+논문 초고에 포함된 세 융합 비율의 4-fold `best.pt`는 [체크포인트 Release](https://github.com/daenaway/MMSTM/releases/tag/golfdb-best-checkpoints-2026-12-10)에서 내려받을 수 있다. Release 파일명 `<stage>_fold_<n>_best.pt`를 `code/run_ablation/<stage>/fold_<n>/best.pt`로 바꿔 배치한다. 다운로드한 파일은 Release의 `SHA256SUMS`로 확인한다.
+
 ## 모델 구성
 
 1. RGB와 Pose 히트맵을 각각 MobileNetV2+CBAM 인코더에 입력
