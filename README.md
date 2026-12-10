@@ -1,6 +1,6 @@
 # Golf Swing Event Detection via Video and Pose Feature Fusion and Motion-Based Temporal Feature Learning
 #### RGB 영상과 포즈 히트맵을 결합한 골프 스윙 이벤트 검출 모델
-GolfDB 공식 4-fold 분할에서 RGB·Pose 듀얼 인코더와 motion-gated MSTM을 학습하고, 8개 스윙 이벤트의 발생 프레임을 평가합니다.
+GolfDB 공식 4-fold 분할에서 RGB·Pose 듀얼 인코더와 motion-gated MSTM을 학습하고, 8개 스윙 이벤트의 발생 프레임을 평가한다.
 
 ## 데이터 형태
 
@@ -9,11 +9,11 @@ GolfDB 공식 4-fold 분할에서 RGB·Pose 듀얼 인코더와 motion-gated MST
 - 출력: Address, Toe-up, Mid-backswing, Top, Mid-downswing, Impact, Mid-follow-through, Finish의 프레임별 점수
 - 분할: 공식 4-fold. 각 fold의 학습 영상 1,050개, 검증 영상 350개
 
-학습과 평가는 GolfDB만 사용합니다. GolfDB 영상, 포즈 예측, 외부 사전학습 가중치는 이 저장소에 포함하지 않습니다. 각각의 배포 조건을 확인하지 않았으므로 필요한 파일은 사용자가 별도로 확보해야 합니다.
+학습과 평가는 GolfDB만 사용한다. GolfDB 영상, 포즈 예측, 외부 사전학습 가중치는 이 저장소에서 제외한다. 배포 조건을 확인하지 않은 파일은 사용자가 별도로 확보한다.
 
 ## 데이터 준비
 
-저장소 루트에서 아래 구조로 파일을 배치합니다. `<video_id>`는 split 파일의 `id` 값입니다.
+저장소 루트에서 아래 구조로 파일을 배치한다. `<video_id>`는 split 파일의 `id` 값이다.
 
 ```text
 data/
@@ -36,18 +36,20 @@ weights/
 └── mobilenet_v2.pth.tar
 ```
 
-| 경로 | 용도 | 필수 여부 |
-| :-- | :-- | :-- |
-| `data/train_split_<fold>.pkl`, `data/val_split_<fold>.pkl` | GolfDB 공식 4-fold 분할. 각 행에 `id`, `events`, `slow` 등의 열이 있어야 함 | 학습·평가에 필수 |
-| `data/videos_160/<video_id>.mp4` | split에 포함된 각 영상의 160×160 MP4 | 학습·평가에 필수 |
-| `videos_160_body17_rtmpose_x_384x288_whole_image/predictions/<video_id>.json` | 영상의 모든 프레임에 대한 RTMPose Body17 예측. 프레임별 `frame_id`, 첫 번째 `instances` 항목의 `keypoints`(17×2), `keypoint_scores`(17개)를 사용 | 학습·평가에 필수 |
-| `weights/mobilenet_v2.pth.tar` | RGB·Pose 인코더 초기화에 쓰는 SwingNet MobileNetV2 가중치 | 학습·평가에 필수 |
+| 자료 | 준비 내용 |
+| :-- | :-- |
+| GolfDB 분할 | 공식 4-fold PKL |
+| RGB 영상 | 160×160 MP4 파일 |
+| 포즈 예측 | 영상별 Body17 JSON 파일 |
+| SwingNet 가중치 | MobileNetV2 초기 가중치 |
 
-포즈 JSON의 레코드 수와 영상 프레임 수는 같아야 합니다. `data/videos_160.zip`, `data/GolfDB.csv`, `data/golfDB.mat`, `data/golfDB.pkl`은 현재 로더가 직접 읽지 않습니다. 로컬의 RTMPose 가중치(`weights/rtmpose-x_*.pth`)도 이미 생성된 포즈 JSON을 사용하는 학습·평가에는 필요하지 않습니다. 이 저장소에는 포즈 예측을 새로 생성하는 스크립트가 없습니다.
+분할 PKL의 각 행에는 `id`, `events`, `slow` 등의 열이 있어야 한다. 포즈 JSON은 영상 프레임마다 레코드 하나가 필요하며, 각 레코드의 `frame_id`와 첫 번째 `instances` 항목에서 `keypoints`(17×2), `keypoint_scores`(17개)를 읽는다. 포즈 JSON의 레코드 수와 영상 프레임 수는 같아야 한다.
 
-`--data-root`와 `--pose-root`로 데이터 및 포즈 경로를 바꿀 수 있습니다. SwingNet MobileNetV2 가중치 경로는 `code/golfphase/swingnet_mobilenet_v2.py`에 고정되어 있습니다.
+`data/videos_160.zip`, `data/GolfDB.csv`, `data/golfDB.mat`, `data/golfDB.pkl`은 현재 로더가 직접 읽지 않는다. 로컬의 RTMPose 가중치(`weights/rtmpose-x_*.pth`)도 이미 생성된 포즈 JSON을 사용하는 학습·평가에는 필요하지 않다. 이 저장소에는 포즈 예측 생성 스크립트가 없다.
 
-평가만 실행할 때는 추가로 `code/run_ablation/<stage>/fold_1..4/best.pt`가 필요합니다. 체크포인트를 포함한 대형 `run_ablation/` 출력은 Git 저장소에 포함하지 않았으며, 학습을 실행하면 생성됩니다.
+`--data-root`와 `--pose-root`로 데이터 및 포즈 경로를 지정할 수 있다. SwingNet MobileNetV2 가중치 경로는 `code/golfphase/swingnet_mobilenet_v2.py`에 고정되어 있다.
+
+평가만 실행할 때는 추가로 `code/run_ablation/<stage>/fold_1..4/best.pt`가 필요하다. 학습을 실행하면 `run_ablation/` 아래에 체크포인트와 평가 결과가 생성된다.
 
 ## 모델 구성
 
@@ -77,7 +79,7 @@ weights/
 
 ## 실행 방법
 
-Python 환경에 PyTorch, torchvision, NumPy, pandas, OpenCV를 설치한 뒤 `code/`에서 실행합니다.
+Python 환경에 PyTorch, torchvision, NumPy, pandas, OpenCV를 설치한 뒤 `code/`에서 실행한다.
 
 ```bash
 cd code
@@ -85,11 +87,11 @@ python run.py --stage dual_encoder --folds 1 2 3 4 --epochs 250 --batch-size 8 -
 python eval.py --stage dual_encoder --run-root run_ablation --folds 1 2 3 4 --device cuda
 ```
 
-다른 가중치 실험은 `--stage`를 표의 단계명으로 바꿉니다. 실행 옵션은 [상세 실험 안내](code/README.md)를 참고하세요.
+다른 가중치 실험은 `--stage`를 표의 단계명으로 바꾼다. 실행 옵션은 [상세 실험 안내](code/README.md)에 정리했다.
 
 ## 실험 결과
 
-GolfDB 4-fold의 fold별 best checkpoint 결과입니다. 지표는 전체 8개 이벤트의 PCE와 프레임 오차(MAE)입니다.
+GolfDB 4-fold의 fold별 best checkpoint 결과. 지표는 전체 8개 이벤트의 PCE와 프레임 오차(MAE).
 
 | 모델 | PCE | Fold 1 | Fold 2 | Fold 3 | Fold 4 | MAE (frames) |
 | :-- | --: | --: | --: | --: | --: | --: |
@@ -97,7 +99,7 @@ GolfDB 4-fold의 fold별 best checkpoint 결과입니다. 지표는 전체 8개 
 | RGB 우세 | 85.571% | 85.393% | 85.857% | 85.429% | 85.607% | 2.833 |
 | Pose 우세 | 85.098% | 84.964% | 85.571% | 85.286% | 84.571% | 3.237 |
 
-전체 PCE와 MAE는 네 fold의 예측을 합친 값입니다. Best epoch는 각 fold의 검증 PCE로 선택했으며 같은 fold에서 점수를 보고하므로 독립 테스트 성능으로 해석하면 안 됩니다. 수치의 원본은 로컬 `code/run_ablation/<stage>/summary_eval_best.json`이며, Git에 포함한 간결한 결과는 [results/four_fold_metrics.json](results/four_fold_metrics.json)에 있습니다.
+전체 PCE와 MAE는 네 fold의 예측을 합친 값이다. Best epoch는 각 fold의 검증 PCE로 선택한다. 같은 fold에서 점수를 보고하므로 독립 테스트 성능으로 해석할 수 없다. 수치의 원본은 로컬 `code/run_ablation/<stage>/summary_eval_best.json`이며, 간결한 결과는 [results/four_fold_metrics.json](results/four_fold_metrics.json)에 정리했다.
 
 ## 폴더 구성
 
