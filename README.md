@@ -9,24 +9,45 @@ GolfDB 공식 4-fold 분할에서 RGB·Pose 듀얼 인코더와 motion-gated MST
 - 출력: Address, Toe-up, Mid-backswing, Top, Mid-downswing, Impact, Mid-follow-through, Finish의 프레임별 점수
 - 분할: 공식 4-fold. 각 fold의 학습 영상 1,050개, 검증 영상 350개
 
-GolfDB 영상, 포즈 예측, 사전학습 가중치, 모델 체크포인트는 용량과 배포 조건 때문에 Git 저장소에 포함하지 않습니다. 학습과 평가는 GolfDB만 사용합니다.
+학습과 평가는 GolfDB만 사용합니다. GolfDB 영상, 포즈 예측, 외부 사전학습 가중치는 이 저장소에 포함하지 않습니다. 각각의 배포 조건을 확인하지 않았으므로 필요한 파일은 사용자가 별도로 확보해야 합니다.
 
 ## 데이터 준비
 
-아래 위치에 별도로 확보한 파일을 배치합니다.
+저장소 루트에서 아래 구조로 파일을 배치합니다. `<video_id>`는 split 파일의 `id` 값입니다.
 
 ```text
 data/
-├── train_split_1.pkl ... train_split_4.pkl
-├── val_split_1.pkl ... val_split_4.pkl
-└── videos_160/<video_id>.mp4
+├── train_split_1.pkl
+├── train_split_2.pkl
+├── train_split_3.pkl
+├── train_split_4.pkl
+├── val_split_1.pkl
+├── val_split_2.pkl
+├── val_split_3.pkl
+├── val_split_4.pkl
+└── videos_160/
+    ├── <video_id>.mp4
+    └── ...
 videos_160_body17_rtmpose_x_384x288_whole_image/
-└── predictions/<video_id>.json
+└── predictions/
+    ├── <video_id>.json
+    └── ...
 weights/
 └── mobilenet_v2.pth.tar
 ```
 
-`--data-root`와 `--pose-root`로 앞의 두 경로를 바꿀 수 있습니다. SwingNet MobileNetV2 초기 가중치 경로는 `code/golfphase/swingnet_mobilenet_v2.py`에 정의되어 있습니다.
+| 경로 | 용도 | 필수 여부 |
+| :-- | :-- | :-- |
+| `data/train_split_<fold>.pkl`, `data/val_split_<fold>.pkl` | GolfDB 공식 4-fold 분할. 각 행에 `id`, `events`, `slow` 등의 열이 있어야 함 | 학습·평가에 필수 |
+| `data/videos_160/<video_id>.mp4` | split에 포함된 각 영상의 160×160 MP4 | 학습·평가에 필수 |
+| `videos_160_body17_rtmpose_x_384x288_whole_image/predictions/<video_id>.json` | 영상의 모든 프레임에 대한 RTMPose Body17 예측. 프레임별 `frame_id`, 첫 번째 `instances` 항목의 `keypoints`(17×2), `keypoint_scores`(17개)를 사용 | 학습·평가에 필수 |
+| `weights/mobilenet_v2.pth.tar` | RGB·Pose 인코더 초기화에 쓰는 SwingNet MobileNetV2 가중치 | 학습·평가에 필수 |
+
+포즈 JSON의 레코드 수와 영상 프레임 수는 같아야 합니다. `data/videos_160.zip`, `data/GolfDB.csv`, `data/golfDB.mat`, `data/golfDB.pkl`은 현재 로더가 직접 읽지 않습니다. 로컬의 RTMPose 가중치(`weights/rtmpose-x_*.pth`)도 이미 생성된 포즈 JSON을 사용하는 학습·평가에는 필요하지 않습니다. 이 저장소에는 포즈 예측을 새로 생성하는 스크립트가 없습니다.
+
+`--data-root`와 `--pose-root`로 데이터 및 포즈 경로를 바꿀 수 있습니다. SwingNet MobileNetV2 가중치 경로는 `code/golfphase/swingnet_mobilenet_v2.py`에 고정되어 있습니다.
+
+평가만 실행할 때는 추가로 `code/run_ablation/<stage>/fold_1..4/best.pt`가 필요합니다. 체크포인트를 포함한 대형 `run_ablation/` 출력은 Git 저장소에 포함하지 않았으며, 학습을 실행하면 생성됩니다.
 
 ## 모델 구성
 
@@ -76,7 +97,7 @@ GolfDB 4-fold의 fold별 best checkpoint 결과입니다. 지표는 전체 8개 
 | RGB 우세 | 85.571% | 85.393% | 85.857% | 85.429% | 85.607% | 2.833 |
 | Pose 우세 | 85.098% | 84.964% | 85.571% | 85.286% | 84.571% | 3.237 |
 
-전체 PCE와 MAE는 네 fold의 예측을 합친 값입니다. Best epoch는 각 fold의 검증 PCE로 선택했으며 같은 fold에서 점수를 보고하므로 독립 테스트 성능으로 해석하면 안 됩니다. 수치의 원본은 `code/run_ablation/<stage>/summary_eval_best.json`이며, Git에 포함한 간결한 결과는 [results/four_fold_metrics.json](results/four_fold_metrics.json)에 있습니다.
+전체 PCE와 MAE는 네 fold의 예측을 합친 값입니다. Best epoch는 각 fold의 검증 PCE로 선택했으며 같은 fold에서 점수를 보고하므로 독립 테스트 성능으로 해석하면 안 됩니다. 수치의 원본은 로컬 `code/run_ablation/<stage>/summary_eval_best.json`이며, Git에 포함한 간결한 결과는 [results/four_fold_metrics.json](results/four_fold_metrics.json)에 있습니다.
 
 ## 폴더 구성
 
