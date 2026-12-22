@@ -1,4 +1,4 @@
-# MMSTM: RGB–Pose Fusion for Golf Swing Event Detection
+# MMSTM
 
 GolfDB의 RGB 프레임과 RTMPose 관절 히트맵을 결합하여 골프 스윙의 8개 이벤트를 검출합니다. `code/`에는 학습·평가 코드가 있고, `result/`에는 세 모델 설정의 4-fold 평가 결과가 있습니다.
 
