@@ -82,7 +82,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--amp", action="store_true")
     p.add_argument("--num-workers", type=int, default=4)
-    p.add_argument("--ckpt-dir", default="run")
+    p.add_argument("--ckpt-dir", default=str(Path(__file__).resolve().parent.parent / "result"))
     p.add_argument("--run-name", default=None,
                    help="Optional run folder name. Default: timestamped folder under ckpt-dir.")
     p.add_argument("--resume", default=None,

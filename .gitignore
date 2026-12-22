@@ -1,10 +1,22 @@
-# Datasets, derived pose predictions, videos, and pretrained weights
+# Datasets, derived pose predictions, and videos
 /data/
 /videos_160_body17_rtmpose_x_384x288_whole_image/
 /weights/
 
 # Training artifacts and local caches
-/code/run_ablation/
+/code/add/
+/code/run_ablation copy/
+/result/**/best.pt
+/result/**/latest.pt
+/result/**/final.pt
+/result/**/config.json
+/result/**/best_metrics.json
+/result/**/final_summary.json
+/result/**/metrics_history.csv
+/result/**/metrics_history.jsonl
+/result/**/val_predictions_best.csv
+/result/**/val_predictions_final.csv
+/result/**/summary.json
 **/__pycache__/
 *.py[cod]
 .pytest_cache/

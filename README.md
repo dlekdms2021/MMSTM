@@ -1,112 +1,53 @@
-# Golf Swing Event Detection via Video and Pose Feature Fusion and Motion-Based Temporal Feature Learning
-#### RGB 영상과 포즈 히트맵을 결합한 골프 스윙 이벤트 검출 모델
-GolfDB 공식 4-fold 분할에서 RGB·Pose 듀얼 인코더와 motion-gated MSTM을 학습하고, 8개 스윙 이벤트의 발생 프레임을 평가한다.
+# MMSTM: RGB–Pose Fusion for Golf Swing Event Detection
 
-## 데이터 형태
+GolfDB의 RGB 프레임과 RTMPose 관절 히트맵을 결합하여 골프 스윙의 8개 이벤트를 검출합니다. `code/`에는 학습·평가 코드가 있고, `result/`에는 세 모델 설정의 4-fold 평가 결과가 있습니다.
 
-- 입력: GolfDB의 160×160 RGB 프레임과 미리 추정한 RTMPose 17관절 좌표·confidence
-- 포즈 표현: 관절별 confidence-weighted Gaussian heatmap 17채널
-- 출력: Address, Toe-up, Mid-backswing, Top, Mid-downswing, Impact, Mid-follow-through, Finish의 프레임별 점수
-- 분할: 공식 4-fold. 각 fold의 학습 영상 1,050개, 검증 영상 350개
+## 체크포인트와 가중치
 
-학습과 평가는 GolfDB만 사용한다. GolfDB 영상, 포즈 예측, 외부 사전학습 가중치는 이 저장소에서 제외한다. 배포 조건을 확인하지 않은 파일은 사용자가 별도로 확보한다.
+GitHub의 일반 Git 파일 크기 제한 때문에 `best.pt` 12개와 사전학습 가중치 2개는 [체크포인트 Release](https://github.com/dlekdms2021/MMSTM/releases/tag/golfdb-best-checkpoints-v1)에 원본 파일로 제공합니다. `release_assets.json`에는 각 파일의 저장 경로, 크기, SHA-256 해시가 기록되어 있습니다. Release의 `SHA256SUMS`에서도 해시를 확인할 수 있습니다.
 
-## 데이터 준비
+저장소 루트에서 다음 명령으로 필요한 위치에 내려받고 해시를 확인할 수 있습니다.
 
-저장소 루트에서 아래 구조로 파일을 배치한다. `<video_id>`는 split 파일의 `id` 값이다.
-
-```text
-data/
-├── train_split_1.pkl
-├── train_split_2.pkl
-├── train_split_3.pkl
-├── train_split_4.pkl
-├── val_split_1.pkl
-├── val_split_2.pkl
-├── val_split_3.pkl
-├── val_split_4.pkl
-└── videos_160/
-    ├── <video_id>.mp4
-    └── ...
-videos_160_body17_rtmpose_x_384x288_whole_image/
-└── predictions/
-    ├── <video_id>.json
-    └── ...
-weights/
-└── mobilenet_v2.pth.tar
+```bash
+python scripts/release_assets.py download
 ```
 
-| 자료 | 준비 내용 |
-| :-- | :-- |
-| GolfDB 분할 | 공식 4-fold PKL |
-| RGB 영상 | 160×160 MP4 파일 |
-| 포즈 예측 | 영상별 Body17 JSON 파일 |
-| SwingNet 가중치 | MobileNetV2 초기 가중치 |
+RGB 우세 모델의 체크포인트만 필요하면:
 
-분할 PKL의 각 행에는 `id`, `events`, `slow` 등의 열이 있어야 한다. 포즈 JSON은 영상 프레임마다 레코드 하나가 필요하며, 각 레코드의 `frame_id`와 첫 번째 `instances` 항목에서 `keypoints`(17×2), `keypoint_scores`(17개)를 읽는다. 포즈 JSON의 레코드 수와 영상 프레임 수는 같아야 한다.
+```bash
+python scripts/release_assets.py download --stage dual_encoder_rgb_heavy --skip-weights
+```
 
-`data/videos_160.zip`, `data/GolfDB.csv`, `data/golfDB.mat`, `data/golfDB.pkl`은 현재 로더가 직접 읽지 않는다. 로컬의 RTMPose 가중치(`weights/rtmpose-x_*.pth`)도 이미 생성된 포즈 JSON을 사용하는 학습·평가에는 필요하지 않다. 이 저장소에는 포즈 예측 생성 스크립트가 없다.
+전체 다운로드는 약 15.47 GB(14.41 GiB)입니다. 저장되는 경로는 `result/<stage>/fold_<n>/best.pt` 및 `weights/`입니다. `mobilenet_v2.pth.tar`는 모델 초기화에 사용합니다. RTMPose 가중치는 포즈 예측을 새로 생성할 때 사용하며, 이미 생성된 포즈 JSON을 읽는 학습·평가에는 필요하지 않습니다.
 
-`--data-root`와 `--pose-root`로 데이터 및 포즈 경로를 지정할 수 있다. SwingNet MobileNetV2 가중치 경로는 `code/golfphase/swingnet_mobilenet_v2.py`에 고정되어 있다.
+## 평가 결과
 
-평가만 실행할 때는 추가로 `code/run_ablation/<stage>/fold_1..4/best.pt`가 필요하다. 학습을 실행하면 `run_ablation/` 아래에 체크포인트와 평가 결과가 생성된다.
+각 설정의 결과는 다음 파일에서 확인할 수 있습니다.
 
-논문 초고에 포함된 세 융합 비율의 4-fold `best.pt`는 [체크포인트 Release](https://github.com/daenaway/MMSTM/releases/tag/golfdb-best-checkpoints-2026-12-10)에서 내려받을 수 있다. Release 파일명 `<stage>_fold_<n>_best.pt`를 `code/run_ablation/<stage>/fold_<n>/best.pt`로 바꿔 배치한다. 다운로드한 파일은 Release의 `SHA256SUMS`로 확인한다.
+| 설정 | 4-fold 요약 | fold별 결과 |
+| --- | --- | --- |
+| RGB·Pose 동일 비중 | [요약](result/dual_encoder/summary_eval_best.json) | `result/dual_encoder/fold_<n>/eval_best_{metrics.json,predictions.csv}` |
+| RGB 우세 | [요약](result/dual_encoder_rgb_heavy/summary_eval_best.json) | `result/dual_encoder_rgb_heavy/fold_<n>/eval_best_{metrics.json,predictions.csv}` |
+| Pose 우세 | [요약](result/dual_encoder_pose_heavy/summary_eval_best.json) | `result/dual_encoder_pose_heavy/fold_<n>/eval_best_{metrics.json,predictions.csv}` |
 
-## 모델 구성
+요약 파일의 `micro_from_predictions`가 네 fold의 예측을 합친 지표입니다. `use_valid_mask`는 평가 설정을 나타냅니다. 보고된 값은 각 fold의 검증 영상에서 best checkpoint를 선택해 평가한 결과입니다.
 
-1. RGB와 Pose 히트맵을 각각 MobileNetV2+CBAM 인코더에 입력
-2. 각 인코더의 출력을 512차원으로 사영·정규화한 후 합산
-3. 세 단계 MSTM에서 stride 1·2·4의 양방향 motion feature를 게이트로 결합
-4. 프레임별 8개 이벤트 점수를 Gaussian focal loss로 학습
+## 데이터 배치와 평가 실행
 
-| 실험 단계 | RGB 가중치 | Pose 가중치 |
-| :-- | --: | --: |
-| `dual_encoder` | 1.0 | 1.0 |
-| `dual_encoder_rgb_heavy` | 1.5 | 0.5 |
-| `dual_encoder_pose_heavy` | 0.5 | 1.5 |
+GolfDB 영상·분할 파일과 포즈 예측 JSON은 저장소에 포함하지 않았습니다. 로컬에서 아래처럼 배치합니다.
 
-## 주요 학습 설정
+```text
+data/train_split_{1,2,3,4}.pkl
+data/val_split_{1,2,3,4}.pkl
+data/videos_160/<video_id>.mp4
+videos_160_body17_rtmpose_x_384x288_whole_image/predictions/<video_id>.json
+```
 
-| 항목 | 값 |
-| :-- | --: |
-| 시퀀스 길이 | 64 프레임 |
-| MSTM 단계 / 단계별 블록 | 3 / 2 |
-| 공통 특징 차원 | 512 |
-| CBAM 삽입 위치 | MobileNetV2 feature 0, 17, 18 |
-| Motion stride | 각 단계에서 1, 2, 4 |
-| Batch size / Epochs | 8 / 250 |
-| Learning rate / Weight decay | 1e-4 / 1e-2 |
-| Seed | 42 |
-
-## 실행 방법
-
-Python 환경에 PyTorch, torchvision, NumPy, pandas, OpenCV를 설치한 뒤 `code/`에서 실행한다.
+Python 환경에 PyTorch, torchvision, NumPy, pandas, OpenCV를 설치한 다음, 예를 들어 RGB 우세 모델을 평가하려면:
 
 ```bash
 cd code
-python run.py --stage dual_encoder --folds 1 2 3 4 --epochs 250 --batch-size 8 --device cuda --ckpt-dir run_ablation
-python eval.py --stage dual_encoder --run-root run_ablation --folds 1 2 3 4 --device cuda
+python eval.py --stage dual_encoder_rgb_heavy --folds 1 2 3 4 --device cuda:0 --disable-valid-mask
 ```
 
-다른 가중치 실험은 `--stage`를 표의 단계명으로 바꾼다. 실행 옵션은 [상세 실험 안내](code/README.md)에 정리했다.
-
-## 실험 결과
-
-GolfDB 4-fold의 fold별 best checkpoint 결과. 지표는 전체 8개 이벤트의 PCE와 프레임 오차(MAE).
-
-| 모델 | PCE | Fold 1 | Fold 2 | Fold 3 | Fold 4 | MAE (frames) |
-| :-- | --: | --: | --: | --: | --: | --: |
-| RGB + Pose 동일 가중치 | 85.375% | 85.107% | 85.607% | 85.821% | 84.964% | 3.176 |
-| RGB 우세 | 85.571% | 85.393% | 85.857% | 85.429% | 85.607% | 2.833 |
-| Pose 우세 | 85.098% | 84.964% | 85.571% | 85.286% | 84.571% | 3.237 |
-
-전체 PCE와 MAE는 네 fold의 예측을 합친 값이다. Best epoch는 각 fold의 검증 PCE로 선택한다. 같은 fold에서 점수를 보고하므로 독립 테스트 성능으로 해석할 수 없다. 수치의 원본은 로컬 `code/run_ablation/<stage>/summary_eval_best.json`이며, 간결한 결과는 [results/four_fold_metrics.json](results/four_fold_metrics.json)에 정리했다.
-
-## 폴더 구성
-
-- `code/golfphase/`: 인코더, MSTM, motion fusion, 손실 함수, 평가 지표
-- `code/loader.py`: GolfDB 영상과 RTMPose 예측 로딩
-- `code/train.py`, `code/eval.py`, `code/run.py`: 학습·평가 실행
-- `code/PAPER_DRAFT_KO.md`: 방법과 실험을 설명하는 한국어 논문 초고
-- `results/`: 공개 가능한 간결한 평가 결과
+평가 코드는 `result/<stage>/fold_<n>/best.pt`를 읽고 `result/<stage>/`에 결과를 저장합니다. 학습 명령은 `python code/run.py --help`에서 확인할 수 있습니다.

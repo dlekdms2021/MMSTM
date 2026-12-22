@@ -66,7 +66,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--num-workers", type=int, default=6)
     parser.add_argument("--device", default="cuda")
-    parser.add_argument("--ckpt-dir", default="run")
+    parser.add_argument("--ckpt-dir", default=str(SCRIPT_DIR.parent / "result"))
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--no-amp", action="store_true")
     parser.add_argument("--resume-latest", action="store_true",

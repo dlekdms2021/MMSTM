@@ -1,0 +1,90 @@
+{
+  "repository": "dlekdms2021/MMSTM",
+  "tag": "golfdb-best-checkpoints-v1",
+  "assets": [
+    {
+      "asset_name": "dual_encoder_fold_1_best.pt",
+      "path": "result/dual_encoder/fold_1/best.pt",
+      "size_bytes": 1271370590,
+      "sha256": "a603e957dd4d4b9323342dc1ab6e5351cb38adc653fef9a0c093391f21dd59c8"
+    },
+    {
+      "asset_name": "dual_encoder_fold_2_best.pt",
+      "path": "result/dual_encoder/fold_2/best.pt",
+      "size_bytes": 1271399134,
+      "sha256": "124700cd9e51c2eb4a007ef8e04068e719e3e29bee314701f9ada153d89679fb"
+    },
+    {
+      "asset_name": "dual_encoder_fold_3_best.pt",
+      "path": "result/dual_encoder/fold_3/best.pt",
+      "size_bytes": 1271481438,
+      "sha256": "822f218edf6592267e5130a479ddcca7299a7e3a2875f486e0e040e35ebdabfb"
+    },
+    {
+      "asset_name": "dual_encoder_fold_4_best.pt",
+      "path": "result/dual_encoder/fold_4/best.pt",
+      "size_bytes": 1271352862,
+      "sha256": "67130e06816fcb11d99abe89df2460ed2e4f24efd91eb7d15072c83e9fb47f50"
+    },
+    {
+      "asset_name": "dual_encoder_rgb_heavy_fold_1_best.pt",
+      "path": "result/dual_encoder_rgb_heavy/fold_1/best.pt",
+      "size_bytes": 1271473118,
+      "sha256": "f9fa0d579c41f6aae9925761e1f16cfa3985fb8b7edd755728556e20e6e946ed"
+    },
+    {
+      "asset_name": "dual_encoder_rgb_heavy_fold_2_best.pt",
+      "path": "result/dual_encoder_rgb_heavy/fold_2/best.pt",
+      "size_bytes": 1271502430,
+      "sha256": "7360113f655dbbca571bccc47ee0e7afbcaf35f885c845ae3c2bbce21287ad1f"
+    },
+    {
+      "asset_name": "dual_encoder_rgb_heavy_fold_3_best.pt",
+      "path": "result/dual_encoder_rgb_heavy/fold_3/best.pt",
+      "size_bytes": 1271350302,
+      "sha256": "49cd8cd4d2e832f3a738367f58a3d2b680acb1809bf21929f7ee1e98da3be31e"
+    },
+    {
+      "asset_name": "dual_encoder_rgb_heavy_fold_4_best.pt",
+      "path": "result/dual_encoder_rgb_heavy/fold_4/best.pt",
+      "size_bytes": 1271380702,
+      "sha256": "2461ba2dd396c4506da027239e6b85e11aa082db0527ffe589ee11838ac58fcd"
+    },
+    {
+      "asset_name": "dual_encoder_pose_heavy_fold_1_best.pt",
+      "path": "result/dual_encoder_pose_heavy/fold_1/best.pt",
+      "size_bytes": 1271339038,
+      "sha256": "e82cd3dc01a0f7e81d96860788e809935883c51b5353b6f633071a427d74b0e4"
+    },
+    {
+      "asset_name": "dual_encoder_pose_heavy_fold_2_best.pt",
+      "path": "result/dual_encoder_pose_heavy/fold_2/best.pt",
+      "size_bytes": 1271514846,
+      "sha256": "9203b56f3134e4fbb7110c18da12eab39b7cd2a6067dc6ec58fa5980d73858ba"
+    },
+    {
+      "asset_name": "dual_encoder_pose_heavy_fold_3_best.pt",
+      "path": "result/dual_encoder_pose_heavy/fold_3/best.pt",
+      "size_bytes": 1271344670,
+      "sha256": "efc402e1afe1749489dbdef7984b69954873e077172238d5fc50bef6baddcc16"
+    },
+    {
+      "asset_name": "dual_encoder_pose_heavy_fold_4_best.pt",
+      "path": "result/dual_encoder_pose_heavy/fold_4/best.pt",
+      "size_bytes": 1271417886,
+      "sha256": "cc972a23434e1c912700329ed5e5a7e9d8db6873e52874031cb7b82f2e1665c5"
+    },
+    {
+      "asset_name": "mobilenet_v2.pth.tar",
+      "path": "weights/mobilenet_v2.pth.tar",
+      "size_bytes": 14205652,
+      "sha256": "ecbe2b568c8602549fa9e1d5833c63848f490a48d92e5d224d1eb2063e152cf8"
+    },
+    {
+      "asset_name": "rtmpose-x_simcc-body7_pt-body7_700e-384x288-71d7b7e9_20230629.pth",
+      "path": "weights/rtmpose-x_simcc-body7_pt-body7_700e-384x288-71d7b7e9_20230629.pth",
+      "size_bytes": 198130516,
+      "sha256": "71d7b7e957646a52c504bdaff511dfa37813f99b7725378c5530ba6eeaaab200"
+    }
+  ]
+}
