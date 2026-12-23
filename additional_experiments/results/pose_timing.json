@@ -1,0 +1,153 @@
+{
+  "method": "RTMPose-X 384x288, whole_image, legacy MMPoseInferencer",
+  "scope": "video decoding + pose inference + postprocessing; excludes model setup, visualization and JSON writing",
+  "device": "cuda:0",
+  "fold": 4,
+  "batch_size": 1,
+  "stage_used_for_fold_selection": "dual_encoder_rgb_heavy",
+  "selected_fold_pce_all": 0.8596428571428572,
+  "video_id": "8",
+  "original_video_path": "/home/malab-7/DAEUN/MMSTM/data/videos_160/8.mp4",
+  "saved_video_path": "/home/malab-7/DAEUN/MMSTM/additional_experiments/results/input_video/8.mp4",
+  "video_sha256": "9a17a99671f5e11aa3a111bc7cec2d78d57c798837d3d95c39de20b7bf1d7e73",
+  "repeats": [
+    1,
+    5,
+    10
+  ],
+  "warmup": 1,
+  "by_repeat_count": {
+    "1": {
+      "mean_ms_per_video": 2495.663176,
+      "per_video_mean_ms": {
+        "8": 2495.663176
+      }
+    },
+    "5": {
+      "mean_ms_per_video": 2682.3595676,
+      "per_video_mean_ms": {
+        "8": 2682.3595676
+      }
+    },
+    "10": {
+      "mean_ms_per_video": 3214.8141357,
+      "per_video_mean_ms": {
+        "8": 3214.8141357
+      }
+    }
+  },
+  "samples": [
+    {
+      "video_id": "8",
+      "repeat_count": 1,
+      "repeat": 0,
+      "frames": 114,
+      "pose_extraction_ms": 2495.663176
+    },
+    {
+      "video_id": "8",
+      "repeat_count": 5,
+      "repeat": 0,
+      "frames": 114,
+      "pose_extraction_ms": 2454.293199
+    },
+    {
+      "video_id": "8",
+      "repeat_count": 5,
+      "repeat": 1,
+      "frames": 114,
+      "pose_extraction_ms": 2444.108235
+    },
+    {
+      "video_id": "8",
+      "repeat_count": 5,
+      "repeat": 2,
+      "frames": 114,
+      "pose_extraction_ms": 2576.141892
+    },
+    {
+      "video_id": "8",
+      "repeat_count": 5,
+      "repeat": 3,
+      "frames": 114,
+      "pose_extraction_ms": 2918.277587
+    },
+    {
+      "video_id": "8",
+      "repeat_count": 5,
+      "repeat": 4,
+      "frames": 114,
+      "pose_extraction_ms": 3018.976925
+    },
+    {
+      "video_id": "8",
+      "repeat_count": 10,
+      "repeat": 0,
+      "frames": 114,
+      "pose_extraction_ms": 2856.8426
+    },
+    {
+      "video_id": "8",
+      "repeat_count": 10,
+      "repeat": 1,
+      "frames": 114,
+      "pose_extraction_ms": 2886.524985
+    },
+    {
+      "video_id": "8",
+      "repeat_count": 10,
+      "repeat": 2,
+      "frames": 114,
+      "pose_extraction_ms": 2974.628826
+    },
+    {
+      "video_id": "8",
+      "repeat_count": 10,
+      "repeat": 3,
+      "frames": 114,
+      "pose_extraction_ms": 3069.810904
+    },
+    {
+      "video_id": "8",
+      "repeat_count": 10,
+      "repeat": 4,
+      "frames": 114,
+      "pose_extraction_ms": 3384.125618
+    },
+    {
+      "video_id": "8",
+      "repeat_count": 10,
+      "repeat": 5,
+      "frames": 114,
+      "pose_extraction_ms": 3383.379033
+    },
+    {
+      "video_id": "8",
+      "repeat_count": 10,
+      "repeat": 6,
+      "frames": 114,
+      "pose_extraction_ms": 3332.955368
+    },
+    {
+      "video_id": "8",
+      "repeat_count": 10,
+      "repeat": 7,
+      "frames": 114,
+      "pose_extraction_ms": 3366.167137
+    },
+    {
+      "video_id": "8",
+      "repeat_count": 10,
+      "repeat": 8,
+      "frames": 114,
+      "pose_extraction_ms": 3461.209257
+    },
+    {
+      "video_id": "8",
+      "repeat_count": 10,
+      "repeat": 9,
+      "frames": 114,
+      "pose_extraction_ms": 3432.497629
+    }
+  ]
+}

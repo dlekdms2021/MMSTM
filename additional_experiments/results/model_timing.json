@@ -1,0 +1,855 @@
+{
+  "scope": "decode + ImageNet preprocessing + optional cached pose JSON load + pose normalization + transfer/forward/event selection; checkpoint loading excluded",
+  "online_estimate_scope": "pose extraction (includes decode) + ImageNet/pose preprocessing + proposed model; excludes duplicate decode and cached JSON load",
+  "device": "cuda:0",
+  "fold": 4,
+  "video_id": "8",
+  "original_video_path": "/home/malab-7/DAEUN/MMSTM/data/videos_160/8.mp4",
+  "saved_video_path": "/home/malab-7/DAEUN/MMSTM/additional_experiments/results/input_video/8.mp4",
+  "video_sha256": "9a17a99671f5e11aa3a111bc7cec2d78d57c798837d3d95c39de20b7bf1d7e73",
+  "video_ids": [
+    "8"
+  ],
+  "proposed_stage": "dual_encoder_rgb_heavy",
+  "selected_fold_pce_all": 0.8596428571428572,
+  "architecture_only": false,
+  "models": [
+    "swingnet",
+    "mstm",
+    "proposed"
+  ],
+  "repeats": [
+    1,
+    5,
+    10
+  ],
+  "warmup": 1,
+  "checkpoints": {
+    "swingnet": "/home/malab-7/DAEUN/SwingNet/swingnet_1800.pth.tar",
+    "mstm": "/home/malab-7/DAEUN/MSTM/runs/fold_4/temporal_best.pt",
+    "proposed": "/home/malab-7/DAEUN/MMSTM/result/dual_encoder_rgb_heavy/fold_4/best.pt"
+  },
+  "summary": {
+    "swingnet": {
+      "by_repeat_count": {
+        "1": {
+          "mean_ms_per_video": {
+            "decode_ms": 12.011641,
+            "preprocess_ms": 6.339572,
+            "cached_pose_load_ms": 0.0,
+            "pose_preprocess_ms": 0.0,
+            "model_ms": 24.636027,
+            "cached_total_ms": 42.98724
+          },
+          "per_video_mean_ms": {
+            "8": {
+              "decode_ms": 12.011641,
+              "preprocess_ms": 6.339572,
+              "cached_pose_load_ms": 0.0,
+              "pose_preprocess_ms": 0.0,
+              "model_ms": 24.636027,
+              "cached_total_ms": 42.98724
+            }
+          }
+        },
+        "5": {
+          "mean_ms_per_video": {
+            "decode_ms": 12.8163682,
+            "preprocess_ms": 5.8936466,
+            "cached_pose_load_ms": 0.0,
+            "pose_preprocess_ms": 0.0,
+            "model_ms": 23.6740404,
+            "cached_total_ms": 42.3840552
+          },
+          "per_video_mean_ms": {
+            "8": {
+              "decode_ms": 12.8163682,
+              "preprocess_ms": 5.8936466,
+              "cached_pose_load_ms": 0.0,
+              "pose_preprocess_ms": 0.0,
+              "model_ms": 23.6740404,
+              "cached_total_ms": 42.3840552
+            }
+          }
+        },
+        "10": {
+          "mean_ms_per_video": {
+            "decode_ms": 12.92788,
+            "preprocess_ms": 5.7397711000000005,
+            "cached_pose_load_ms": 0.0,
+            "pose_preprocess_ms": 0.0,
+            "model_ms": 23.7270823,
+            "cached_total_ms": 42.3947334
+          },
+          "per_video_mean_ms": {
+            "8": {
+              "decode_ms": 12.92788,
+              "preprocess_ms": 5.7397711000000005,
+              "cached_pose_load_ms": 0.0,
+              "pose_preprocess_ms": 0.0,
+              "model_ms": 23.7270823,
+              "cached_total_ms": 42.3947334
+            }
+          }
+        }
+      }
+    },
+    "mstm": {
+      "by_repeat_count": {
+        "1": {
+          "mean_ms_per_video": {
+            "decode_ms": 12.187149,
+            "preprocess_ms": 5.84676,
+            "cached_pose_load_ms": 0.0,
+            "pose_preprocess_ms": 0.0,
+            "model_ms": 35.56662,
+            "cached_total_ms": 53.600529
+          },
+          "per_video_mean_ms": {
+            "8": {
+              "decode_ms": 12.187149,
+              "preprocess_ms": 5.84676,
+              "cached_pose_load_ms": 0.0,
+              "pose_preprocess_ms": 0.0,
+              "model_ms": 35.56662,
+              "cached_total_ms": 53.600529
+            }
+          }
+        },
+        "5": {
+          "mean_ms_per_video": {
+            "decode_ms": 11.463166,
+            "preprocess_ms": 5.764695,
+            "cached_pose_load_ms": 0.0,
+            "pose_preprocess_ms": 0.0,
+            "model_ms": 35.2292992,
+            "cached_total_ms": 52.457160200000004
+          },
+          "per_video_mean_ms": {
+            "8": {
+              "decode_ms": 11.463166,
+              "preprocess_ms": 5.764695,
+              "cached_pose_load_ms": 0.0,
+              "pose_preprocess_ms": 0.0,
+              "model_ms": 35.2292992,
+              "cached_total_ms": 52.457160200000004
+            }
+          }
+        },
+        "10": {
+          "mean_ms_per_video": {
+            "decode_ms": 11.0644649,
+            "preprocess_ms": 5.570167,
+            "cached_pose_load_ms": 0.0,
+            "pose_preprocess_ms": 0.0,
+            "model_ms": 35.564164,
+            "cached_total_ms": 52.1987959
+          },
+          "per_video_mean_ms": {
+            "8": {
+              "decode_ms": 11.0644649,
+              "preprocess_ms": 5.570167,
+              "cached_pose_load_ms": 0.0,
+              "pose_preprocess_ms": 0.0,
+              "model_ms": 35.564164,
+              "cached_total_ms": 52.1987959
+            }
+          }
+        }
+      }
+    },
+    "proposed": {
+      "by_repeat_count": {
+        "1": {
+          "mean_ms_per_video": {
+            "decode_ms": 10.806841,
+            "preprocess_ms": 5.950752,
+            "cached_pose_load_ms": 4.148956,
+            "pose_preprocess_ms": 0.070932,
+            "model_ms": 67.85844,
+            "cached_total_ms": 88.835921
+          },
+          "per_video_mean_ms": {
+            "8": {
+              "decode_ms": 10.806841,
+              "preprocess_ms": 5.950752,
+              "cached_pose_load_ms": 4.148956,
+              "pose_preprocess_ms": 0.070932,
+              "model_ms": 67.85844,
+              "cached_total_ms": 88.835921
+            }
+          },
+          "estimated_online_total_ms_per_video": 2569.5433000000003
+        },
+        "5": {
+          "mean_ms_per_video": {
+            "decode_ms": 10.7897764,
+            "preprocess_ms": 5.7551988,
+            "cached_pose_load_ms": 3.7444968,
+            "pose_preprocess_ms": 0.06766219999999999,
+            "model_ms": 67.700109,
+            "cached_total_ms": 88.0572432
+          },
+          "per_video_mean_ms": {
+            "8": {
+              "decode_ms": 10.7897764,
+              "preprocess_ms": 5.7551988,
+              "cached_pose_load_ms": 3.7444968,
+              "pose_preprocess_ms": 0.06766219999999999,
+              "model_ms": 67.700109,
+              "cached_total_ms": 88.0572432
+            }
+          },
+          "estimated_online_total_ms_per_video": 2755.8825376
+        },
+        "10": {
+          "mean_ms_per_video": {
+            "decode_ms": 10.6454797,
+            "preprocess_ms": 5.7022457,
+            "cached_pose_load_ms": 3.6986288,
+            "pose_preprocess_ms": 0.0670931,
+            "model_ms": 67.7162978,
+            "cached_total_ms": 87.82974510000001
+          },
+          "per_video_mean_ms": {
+            "8": {
+              "decode_ms": 10.6454797,
+              "preprocess_ms": 5.7022457,
+              "cached_pose_load_ms": 3.6986288,
+              "pose_preprocess_ms": 0.0670931,
+              "model_ms": 67.7162978,
+              "cached_total_ms": 87.82974510000001
+            }
+          },
+          "estimated_online_total_ms_per_video": 3288.2997723
+        }
+      }
+    }
+  },
+  "samples": [
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 12.011641,
+      "preprocess_ms": 6.339572,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 24.636027,
+      "cached_total_ms": 42.98724,
+      "model": "swingnet",
+      "repeat_count": 1,
+      "repeat": 0
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 12.187149,
+      "preprocess_ms": 5.84676,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 35.56662,
+      "cached_total_ms": 53.600529,
+      "model": "mstm",
+      "repeat_count": 1,
+      "repeat": 0
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 10.806841,
+      "preprocess_ms": 5.950752,
+      "cached_pose_load_ms": 4.148956,
+      "pose_preprocess_ms": 0.070932,
+      "model_ms": 67.85844,
+      "cached_total_ms": 88.835921,
+      "model": "proposed",
+      "repeat_count": 1,
+      "repeat": 0
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 11.464099,
+      "preprocess_ms": 5.848205,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 23.641162,
+      "cached_total_ms": 40.953466,
+      "model": "swingnet",
+      "repeat_count": 5,
+      "repeat": 0
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 11.091419,
+      "preprocess_ms": 5.675227,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 34.970404,
+      "cached_total_ms": 51.73705,
+      "model": "mstm",
+      "repeat_count": 5,
+      "repeat": 0
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 11.299704,
+      "preprocess_ms": 5.774608,
+      "cached_pose_load_ms": 3.396821,
+      "pose_preprocess_ms": 0.066603,
+      "model_ms": 67.831473,
+      "cached_total_ms": 88.369209,
+      "model": "proposed",
+      "repeat_count": 5,
+      "repeat": 0
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 13.257097,
+      "preprocess_ms": 5.402032,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 23.615808,
+      "cached_total_ms": 42.274937,
+      "model": "swingnet",
+      "repeat_count": 5,
+      "repeat": 1
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 13.209129,
+      "preprocess_ms": 5.428052,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 34.858798,
+      "cached_total_ms": 53.495979000000005,
+      "model": "mstm",
+      "repeat_count": 5,
+      "repeat": 1
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 10.809958,
+      "preprocess_ms": 5.46971,
+      "cached_pose_load_ms": 3.299178,
+      "pose_preprocess_ms": 0.063328,
+      "model_ms": 67.720758,
+      "cached_total_ms": 87.362932,
+      "model": "proposed",
+      "repeat_count": 5,
+      "repeat": 1
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 13.374344,
+      "preprocess_ms": 6.148703,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 23.812796,
+      "cached_total_ms": 43.335843,
+      "model": "swingnet",
+      "repeat_count": 5,
+      "repeat": 2
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 11.227575,
+      "preprocess_ms": 5.877149,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 35.59394,
+      "cached_total_ms": 52.69866400000001,
+      "model": "mstm",
+      "repeat_count": 5,
+      "repeat": 2
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 10.1915,
+      "preprocess_ms": 5.699118,
+      "cached_pose_load_ms": 4.623573,
+      "pose_preprocess_ms": 0.067132,
+      "model_ms": 67.496606,
+      "cached_total_ms": 88.077929,
+      "model": "proposed",
+      "repeat_count": 5,
+      "repeat": 2
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 13.991356,
+      "preprocess_ms": 5.88909,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 23.653388,
+      "cached_total_ms": 43.533834,
+      "model": "swingnet",
+      "repeat_count": 5,
+      "repeat": 3
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 11.172357,
+      "preprocess_ms": 5.37892,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 35.420916,
+      "cached_total_ms": 51.972193,
+      "model": "mstm",
+      "repeat_count": 5,
+      "repeat": 3
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 11.2042,
+      "preprocess_ms": 5.947692,
+      "cached_pose_load_ms": 4.082659,
+      "pose_preprocess_ms": 0.076192,
+      "model_ms": 67.64496,
+      "cached_total_ms": 88.955703,
+      "model": "proposed",
+      "repeat_count": 5,
+      "repeat": 3
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 11.994945,
+      "preprocess_ms": 6.180203,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 23.647048,
+      "cached_total_ms": 41.822196000000005,
+      "model": "swingnet",
+      "repeat_count": 5,
+      "repeat": 4
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 10.61535,
+      "preprocess_ms": 6.464127,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 35.302438,
+      "cached_total_ms": 52.381915000000006,
+      "model": "mstm",
+      "repeat_count": 5,
+      "repeat": 4
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 10.44352,
+      "preprocess_ms": 5.884866,
+      "cached_pose_load_ms": 3.320253,
+      "pose_preprocess_ms": 0.065056,
+      "model_ms": 67.806748,
+      "cached_total_ms": 87.520443,
+      "model": "proposed",
+      "repeat_count": 5,
+      "repeat": 4
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 13.75119,
+      "preprocess_ms": 5.874359,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 23.57421,
+      "cached_total_ms": 43.199759,
+      "model": "swingnet",
+      "repeat_count": 10,
+      "repeat": 0
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 11.653423,
+      "preprocess_ms": 5.817902,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 37.053325,
+      "cached_total_ms": 54.52465,
+      "model": "mstm",
+      "repeat_count": 10,
+      "repeat": 0
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 10.571234,
+      "preprocess_ms": 5.867599,
+      "cached_pose_load_ms": 3.470165,
+      "pose_preprocess_ms": 0.06557,
+      "model_ms": 67.921242,
+      "cached_total_ms": 87.89581000000001,
+      "model": "proposed",
+      "repeat_count": 10,
+      "repeat": 0
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 12.207853,
+      "preprocess_ms": 5.531217,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 23.659189,
+      "cached_total_ms": 41.398258999999996,
+      "model": "swingnet",
+      "repeat_count": 10,
+      "repeat": 1
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 11.087921,
+      "preprocess_ms": 5.426554,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 35.365589,
+      "cached_total_ms": 51.880064000000004,
+      "model": "mstm",
+      "repeat_count": 10,
+      "repeat": 1
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 10.669077,
+      "preprocess_ms": 5.502728,
+      "cached_pose_load_ms": 3.300292,
+      "pose_preprocess_ms": 0.059033,
+      "model_ms": 67.767273,
+      "cached_total_ms": 87.29840300000001,
+      "model": "proposed",
+      "repeat_count": 10,
+      "repeat": 1
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 11.047053,
+      "preprocess_ms": 5.467896,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 23.75569,
+      "cached_total_ms": 40.270639,
+      "model": "swingnet",
+      "repeat_count": 10,
+      "repeat": 2
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 10.677122,
+      "preprocess_ms": 5.38188,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 34.869383,
+      "cached_total_ms": 50.928385,
+      "model": "mstm",
+      "repeat_count": 10,
+      "repeat": 2
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 11.229829,
+      "preprocess_ms": 5.362617,
+      "cached_pose_load_ms": 3.33302,
+      "pose_preprocess_ms": 0.067227,
+      "model_ms": 67.715376,
+      "cached_total_ms": 87.70806900000001,
+      "model": "proposed",
+      "repeat_count": 10,
+      "repeat": 2
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 12.579997,
+      "preprocess_ms": 5.419995,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 23.750156,
+      "cached_total_ms": 41.750147999999996,
+      "model": "swingnet",
+      "repeat_count": 10,
+      "repeat": 3
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 11.447891,
+      "preprocess_ms": 5.497085,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 34.91371,
+      "cached_total_ms": 51.858686000000006,
+      "model": "mstm",
+      "repeat_count": 10,
+      "repeat": 3
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 10.415414,
+      "preprocess_ms": 5.453939,
+      "cached_pose_load_ms": 3.311914,
+      "pose_preprocess_ms": 0.067759,
+      "model_ms": 67.656209,
+      "cached_total_ms": 86.905235,
+      "model": "proposed",
+      "repeat_count": 10,
+      "repeat": 3
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 11.16026,
+      "preprocess_ms": 5.62309,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 23.665339,
+      "cached_total_ms": 40.448689,
+      "model": "swingnet",
+      "repeat_count": 10,
+      "repeat": 4
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 10.768377,
+      "preprocess_ms": 5.345746,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 34.93156,
+      "cached_total_ms": 51.045683,
+      "model": "mstm",
+      "repeat_count": 10,
+      "repeat": 4
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 10.917202,
+      "preprocess_ms": 5.923512,
+      "cached_pose_load_ms": 4.350135,
+      "pose_preprocess_ms": 0.069024,
+      "model_ms": 67.645249,
+      "cached_total_ms": 88.905122,
+      "model": "proposed",
+      "repeat_count": 10,
+      "repeat": 4
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 13.37201,
+      "preprocess_ms": 6.017552,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 23.826231,
+      "cached_total_ms": 43.215793,
+      "model": "swingnet",
+      "repeat_count": 10,
+      "repeat": 5
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 10.821207,
+      "preprocess_ms": 5.814275,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 35.986435,
+      "cached_total_ms": 52.621916999999996,
+      "model": "mstm",
+      "repeat_count": 10,
+      "repeat": 5
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 10.527264,
+      "preprocess_ms": 5.906283,
+      "cached_pose_load_ms": 4.208421,
+      "pose_preprocess_ms": 0.065283,
+      "model_ms": 67.549527,
+      "cached_total_ms": 88.256778,
+      "model": "proposed",
+      "repeat_count": 10,
+      "repeat": 5
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 15.648707,
+      "preprocess_ms": 5.944158,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 23.797284,
+      "cached_total_ms": 45.390149,
+      "model": "swingnet",
+      "repeat_count": 10,
+      "repeat": 6
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 11.983085,
+      "preprocess_ms": 5.505982,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 34.841838,
+      "cached_total_ms": 52.330905,
+      "model": "mstm",
+      "repeat_count": 10,
+      "repeat": 6
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 10.403812,
+      "preprocess_ms": 5.418865,
+      "cached_pose_load_ms": 3.292685,
+      "pose_preprocess_ms": 0.064474,
+      "model_ms": 67.590806,
+      "cached_total_ms": 86.77064200000001,
+      "model": "proposed",
+      "repeat_count": 10,
+      "repeat": 6
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 11.517273,
+      "preprocess_ms": 5.484783,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 23.626002,
+      "cached_total_ms": 40.628057999999996,
+      "model": "swingnet",
+      "repeat_count": 10,
+      "repeat": 7
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 10.931004,
+      "preprocess_ms": 5.332783,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 35.303489,
+      "cached_total_ms": 51.567276,
+      "model": "mstm",
+      "repeat_count": 10,
+      "repeat": 7
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 10.389244,
+      "preprocess_ms": 5.859722,
+      "cached_pose_load_ms": 4.295294,
+      "pose_preprocess_ms": 0.072642,
+      "model_ms": 67.482872,
+      "cached_total_ms": 88.099774,
+      "model": "proposed",
+      "repeat_count": 10,
+      "repeat": 7
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 14.368728,
+      "preprocess_ms": 5.944063,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 23.732157,
+      "cached_total_ms": 44.044948000000005,
+      "model": "swingnet",
+      "repeat_count": 10,
+      "repeat": 8
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 10.529298,
+      "preprocess_ms": 5.797457,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 36.482509,
+      "cached_total_ms": 52.809264,
+      "model": "mstm",
+      "repeat_count": 10,
+      "repeat": 8
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 10.63981,
+      "preprocess_ms": 5.826398,
+      "cached_pose_load_ms": 3.354807,
+      "pose_preprocess_ms": 0.066482,
+      "model_ms": 68.016916,
+      "cached_total_ms": 87.904413,
+      "model": "proposed",
+      "repeat_count": 10,
+      "repeat": 8
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 13.625729,
+      "preprocess_ms": 6.090598,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 23.884565,
+      "cached_total_ms": 43.600892,
+      "model": "swingnet",
+      "repeat_count": 10,
+      "repeat": 9
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 10.745321,
+      "preprocess_ms": 5.782006,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 35.893802,
+      "cached_total_ms": 52.421129,
+      "model": "mstm",
+      "repeat_count": 10,
+      "repeat": 9
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 10.691911,
+      "preprocess_ms": 5.900794,
+      "cached_pose_load_ms": 4.069555,
+      "pose_preprocess_ms": 0.073437,
+      "model_ms": 67.817508,
+      "cached_total_ms": 88.553205,
+      "model": "proposed",
+      "repeat_count": 10,
+      "repeat": 9
+    }
+  ]
+}

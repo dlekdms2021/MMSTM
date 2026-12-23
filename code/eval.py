@@ -37,8 +37,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--pose-root", default=str(DEFAULT_POSE_ROOT),
                         help="Directory containing cached RTMPose predictions/*.json.")
     parser.add_argument("--run-root", default=str(SCRIPT_DIR.parent / "result"))
+    parser.add_argument("--run-root-direct", action="store_true",
+                        help="Read fold_N directly under --run-root instead of --run-root/<stage>.")
     parser.add_argument("--output-root", default=None,
-                        help="Evaluation output directory (contains fold_N); checkpoints still load from --run-root/<stage>.")
+                        help="Evaluation output directory (contains fold_N); checkpoints load from --run-root/<stage> unless --run-root-direct is set.")
     parser.add_argument("--disable-valid-mask", action="store_true",
                         help="Disable model-internal valid masks; still discard padded-frame predictions.")
     parser.add_argument("--folds", type=int, nargs="+", default=[1, 2, 3, 4])
@@ -160,7 +162,7 @@ def main() -> None:
 
     seed_everything(args.seed)
     device = torch.device(args.device if torch.cuda.is_available() or args.device == "cpu" else "cpu")
-    run_root = Path(args.run_root) / args.stage
+    run_root = Path(args.run_root) if args.run_root_direct else Path(args.run_root) / args.stage
     output_root = Path(args.output_root) if args.output_root else run_root
     checkpoint_stem = Path(args.checkpoint).stem
     summary_name = args.summary_name or f"summary_eval_{checkpoint_stem}.json"

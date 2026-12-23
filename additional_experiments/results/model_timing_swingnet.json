@@ -1,0 +1,306 @@
+{
+  "scope": "decode + ImageNet preprocessing + optional cached pose JSON load + pose normalization + transfer/forward/event selection; checkpoint loading excluded",
+  "online_estimate_scope": "pose extraction (includes decode) + ImageNet/pose preprocessing + proposed model; excludes duplicate decode and cached JSON load",
+  "device": "cuda:0",
+  "fold": 4,
+  "video_id": "8",
+  "original_video_path": "/home/malab-7/DAEUN/MMSTM/data/videos_160/8.mp4",
+  "saved_video_path": "/home/malab-7/DAEUN/MMSTM/additional_experiments/results/input_video/8.mp4",
+  "video_sha256": "9a17a99671f5e11aa3a111bc7cec2d78d57c798837d3d95c39de20b7bf1d7e73",
+  "video_ids": [
+    "8"
+  ],
+  "proposed_stage": "dual_encoder_rgb_heavy",
+  "selected_fold_pce_all": 0.8596428571428572,
+  "architecture_only": false,
+  "models": [
+    "swingnet"
+  ],
+  "repeats": [
+    1,
+    5,
+    10
+  ],
+  "warmup": 1,
+  "checkpoints": {
+    "swingnet": "/home/malab-7/DAEUN/SwingNet/swingnet_1800.pth.tar",
+    "mstm": "None",
+    "proposed": "/home/malab-7/DAEUN/work/mmstm_checkpoint_assets/dual_encoder_rgb_heavy_fold_4_best.pt"
+  },
+  "summary": {
+    "swingnet": {
+      "by_repeat_count": {
+        "1": {
+          "mean_ms_per_video": {
+            "decode_ms": 20.69919,
+            "preprocess_ms": 8.34439,
+            "cached_pose_load_ms": 0.0,
+            "pose_preprocess_ms": 0.0,
+            "model_ms": 29.566795,
+            "cached_total_ms": 58.610375000000005
+          },
+          "per_video_mean_ms": {
+            "8": {
+              "decode_ms": 20.69919,
+              "preprocess_ms": 8.34439,
+              "cached_pose_load_ms": 0.0,
+              "pose_preprocess_ms": 0.0,
+              "model_ms": 29.566795,
+              "cached_total_ms": 58.610375000000005
+            }
+          }
+        },
+        "5": {
+          "mean_ms_per_video": {
+            "decode_ms": 10.9008738,
+            "preprocess_ms": 6.5530592,
+            "cached_pose_load_ms": 0.0,
+            "pose_preprocess_ms": 0.0,
+            "model_ms": 24.929544200000002,
+            "cached_total_ms": 42.3834772
+          },
+          "per_video_mean_ms": {
+            "8": {
+              "decode_ms": 10.9008738,
+              "preprocess_ms": 6.5530592,
+              "cached_pose_load_ms": 0.0,
+              "pose_preprocess_ms": 0.0,
+              "model_ms": 24.929544200000002,
+              "cached_total_ms": 42.3834772
+            }
+          }
+        },
+        "10": {
+          "mean_ms_per_video": {
+            "decode_ms": 10.7640601,
+            "preprocess_ms": 6.5202345,
+            "cached_pose_load_ms": 0.0,
+            "pose_preprocess_ms": 0.0,
+            "model_ms": 23.9992238,
+            "cached_total_ms": 41.2835184
+          },
+          "per_video_mean_ms": {
+            "8": {
+              "decode_ms": 10.7640601,
+              "preprocess_ms": 6.5202345,
+              "cached_pose_load_ms": 0.0,
+              "pose_preprocess_ms": 0.0,
+              "model_ms": 23.9992238,
+              "cached_total_ms": 41.2835184
+            }
+          }
+        }
+      }
+    }
+  },
+  "samples": [
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 20.69919,
+      "preprocess_ms": 8.34439,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 29.566795,
+      "cached_total_ms": 58.610375000000005,
+      "model": "swingnet",
+      "repeat_count": 1,
+      "repeat": 0
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 10.525916,
+      "preprocess_ms": 6.512281,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 24.956396,
+      "cached_total_ms": 41.994593,
+      "model": "swingnet",
+      "repeat_count": 5,
+      "repeat": 0
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 11.647339,
+      "preprocess_ms": 6.362669,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 24.91963,
+      "cached_total_ms": 42.929638,
+      "model": "swingnet",
+      "repeat_count": 5,
+      "repeat": 1
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 10.857275,
+      "preprocess_ms": 6.553339,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 24.924963,
+      "cached_total_ms": 42.335577,
+      "model": "swingnet",
+      "repeat_count": 5,
+      "repeat": 2
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 10.540309,
+      "preprocess_ms": 6.874803,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 24.923132,
+      "cached_total_ms": 42.338244,
+      "model": "swingnet",
+      "repeat_count": 5,
+      "repeat": 3
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 10.93353,
+      "preprocess_ms": 6.462204,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 24.9236,
+      "cached_total_ms": 42.319334,
+      "model": "swingnet",
+      "repeat_count": 5,
+      "repeat": 4
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 10.610215,
+      "preprocess_ms": 6.457267,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 24.449154,
+      "cached_total_ms": 41.516636,
+      "model": "swingnet",
+      "repeat_count": 10,
+      "repeat": 0
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 10.664048,
+      "preprocess_ms": 6.433479,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 23.73588,
+      "cached_total_ms": 40.833407,
+      "model": "swingnet",
+      "repeat_count": 10,
+      "repeat": 1
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 10.381581,
+      "preprocess_ms": 6.334288,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 23.777861,
+      "cached_total_ms": 40.49373,
+      "model": "swingnet",
+      "repeat_count": 10,
+      "repeat": 2
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 10.910919,
+      "preprocess_ms": 6.511684,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 23.723462,
+      "cached_total_ms": 41.146065,
+      "model": "swingnet",
+      "repeat_count": 10,
+      "repeat": 3
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 10.593955,
+      "preprocess_ms": 6.465943,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 25.240364,
+      "cached_total_ms": 42.300262000000004,
+      "model": "swingnet",
+      "repeat_count": 10,
+      "repeat": 4
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 11.74091,
+      "preprocess_ms": 7.349078,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 23.894525,
+      "cached_total_ms": 42.984513,
+      "model": "swingnet",
+      "repeat_count": 10,
+      "repeat": 5
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 11.103814,
+      "preprocess_ms": 6.309948,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 23.780968,
+      "cached_total_ms": 41.19473,
+      "model": "swingnet",
+      "repeat_count": 10,
+      "repeat": 6
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 10.529286,
+      "preprocess_ms": 6.362273,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 23.815846,
+      "cached_total_ms": 40.707405,
+      "model": "swingnet",
+      "repeat_count": 10,
+      "repeat": 7
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 10.586651,
+      "preprocess_ms": 6.459906,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 23.788321,
+      "cached_total_ms": 40.834878,
+      "model": "swingnet",
+      "repeat_count": 10,
+      "repeat": 8
+    },
+    {
+      "video_id": "8",
+      "frames": 114,
+      "decode_ms": 10.519222,
+      "preprocess_ms": 6.518479,
+      "cached_pose_load_ms": 0.0,
+      "pose_preprocess_ms": 0.0,
+      "model_ms": 23.785857,
+      "cached_total_ms": 40.823558,
+      "model": "swingnet",
+      "repeat_count": 10,
+      "repeat": 9
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "stage": "dual_encoder_rgb_heavy",
+  "folds": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "selected_baseline_fold_pce_all": null,
+  "use_valid_mask": false,
+  "epochs": 250,
+  "train_fraction": 1.0,
+  "val_fraction": 1.0,
+  "variants": {
+    "6_8_10": {
+      "motion_strides_by_stage": [
+        [
+          6,
+          8,
+          10
+        ],
+        [
+          6,
+          8,
+          10
+        ],
+        [
+          6,
+          8,
+          10
+        ]
+      ],
+      "use_valid_mask": false,
+      "pooled_pce_all": 0.8429464285714285,
+      "macro_pce_all": 0.8429464101791382,
+      "eval_summary": "results/strides_6_8_10/evaluation/summary_eval_best.json"
+    }
+  }
+}

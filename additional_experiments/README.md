@@ -1,0 +1,59 @@
+# MMSTM 추가 실험
+
+이 폴더는 영상당 처리 시간 비교와 motion stride `{1,2,4}`를 `{6,8,10}`으로 바꾼 재학습 실험을 담습니다. 모든 명령은 이 폴더에서 실행합니다. Git에는 코드와 결과 JSON만 포함합니다. 학습 체크포인트, 예측 CSV, 입력 영상과 기타 대용량 파일은 로컬 `results/` 및 `../weights/`에 보관합니다.
+
+| 실험 | 결과 | JSON |
+| --- | --- | --- |
+| 세 모델 처리 시간 | 10회 평균: SwingNet 42.4 ms, MSTM 재구현 52.2 ms, MMSTM 87.8 ms/영상 (저장된 Pose 사용) | [model_timing.json](results/model_timing.json) |
+| Pose 추출 포함 MMSTM 직접 측정 | 10회 평균 3,127.9 ms/영상 | [online_pose_timing.json](results/online_pose_timing.json) |
+| stride `{6,8,10}` 교체 | 4-fold PCE 84.295%; 기준 `{1,2,4}`의 85.696% 대비 1.402%p 하락 | [comparison_no_valid_mask.json](results/strides_6_8_10/comparison_no_valid_mask.json) |
+
+## 영상당 처리 시간
+
+측정 영상은 GolfDB ID 8 한 개입니다. MMSTM과 MSTM은 각자 4-fold 평가에서 PCE가 가장 높은 fold 4를, SwingNet은 공개 split 1 체크포인트를 사용했습니다. 이 영상은 SwingNet의 로컬 `train_split_1.pkl`에 포함되므로 결과는 **처리 시간 비교**로만 사용합니다. 모델 초기화와 체크포인트 로딩 시간은 제외하고, 각 반복 그룹(1·5·10회)의 평균을 따로 기록합니다.
+
+사용한 가중치 복사본은 로컬 `../weights/`의 `swingnet_split1_1800.pth.tar`, `mstm_fold4_temporal_best.pt`, `mstm_fold4_feature_final.pt`, `mmstm_rgb_heavy_fold4_best.pt`입니다. MSTM 로더에는 temporal과 feature 파일이 모두 필요합니다. 이 추가 가중치는 현재 Git 및 기존 `release_assets.json`의 다운로드 목록에 포함되지 않습니다.
+
+Pose 추출 시간은 기존 RTMPose 환경(`mmpose==1.3.2`)에서 측정합니다:
+
+```bash
+python pose_timing.py --stage dual_encoder_rgb_heavy --repeats 1 5 10 \
+  --device cuda:0 --batch-size 1 --output results/pose_timing.json
+```
+
+세 모델의 저장된 Pose 기반 처리 시간은 다음처럼 다시 측정합니다:
+
+```bash
+/home/malab-7/anaconda3/envs/swingnet/bin/python model_timing.py \
+  --stage dual_encoder_rgb_heavy --models swingnet mstm proposed \
+  --repeats 1 5 10 --device cuda:0 \
+  --swingnet-checkpoint ../weights/swingnet_split1_1800.pth.tar \
+  --mstm-pythonpath ../../MSTM --mstm-factory benchmark_adapter:load_model \
+  --mstm-checkpoint ../weights/mstm_fold4_temporal_best.pt \
+  --mstm-interface video \
+  --proposed-checkpoint ../weights/mmstm_rgb_heavy_fold4_best.pt \
+  --pose-timing results/pose_timing.json --output results/model_timing.json
+```
+
+`--pose-timing`을 주면 Pose 추출 시간을 더한 추정치도 기록합니다. 원본 MP4 디코딩부터 Pose 추출과 모델 추론까지 직접 측정하려면 RTMPose와 PyTorch가 함께 설치된 환경에서 실행합니다:
+
+```bash
+python online_pose_timing.py --stage dual_encoder_rgb_heavy \
+  --repeats 1 5 10 --device cuda:0 \
+  --output results/online_pose_timing.json
+```
+
+기존 JSON을 보존하려면 재측정 시 `--output`에 다른 파일명을 지정하세요.
+
+## Motion stride `{6,8,10}`
+
+`run_stride_experiments.py`는 RGB-heavy 모델의 4개 fold를 새로 학습하고 `valid_mask=false`로 평가합니다. 기존 `{1,2,4}`와 같은 평가 설정입니다.
+
+```bash
+python run_stride_experiments.py \
+  --stage dual_encoder_rgb_heavy --variants 6,8,10 --folds 1 2 3 4 \
+  --epochs 250 --batch-size 4 --device cuda:0 --num-workers 4 \
+  --output-root results/strides_6_8_10
+```
+
+결과는 `results/strides_6_8_10/checkpoints/fold_*/`와 `results/strides_6_8_10/evaluation/fold_*/`에 저장됩니다. 4-fold 평가 요약은 [summary_eval_best.json](results/strides_6_8_10/evaluation/summary_eval_best.json)에 있습니다. 4개 fold 모두 250 epoch 학습을 마쳤습니다. 기준 모델의 요약은 `../result/dual_encoder_rgb_heavy/summary_eval_best.json`을 참조하세요.

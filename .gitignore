@@ -4,7 +4,9 @@
 /weights/
 
 # Training artifacts and local caches
-/code/add/
+/additional_experiments/results/**
+!/additional_experiments/results/**/
+!/additional_experiments/results/**/*.json
 /code/run_ablation copy/
 /result/**/best.pt
 /result/**/latest.pt
