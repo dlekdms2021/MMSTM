@@ -1,6 +1,6 @@
 # MMSTM
 
-MMSTM aims to locate the frames of eight key events in golf swing videos. Changes in pose and motion near event boundaries can be subtle, and video frames and joint trajectories provide different cues. MMSTM combines visual and pose information and analyzes motion at multiple temporal intervals.
+MMSTM aims to identify the frame at which each of eight key events occurs in a golf swing video. Because individual frames may lack the context needed to distinguish these events, the model combines features extracted from RGB frames and pose heatmaps derived from joint positions. A multi-scale temporal encoder then uses motion features computed at multiple strides to capture changes in the fused representation and localize each event.
 
 ## Checkpoints and pretrained weights
 
@@ -22,7 +22,7 @@ The full download is approximately 15.47 GB (14.41 GiB). Files are saved under `
 
 ## Evaluation results
 
-The GolfDB 4-fold evaluation uses the `best.pt` checkpoint from each fold. The PCE values below are `micro_from_predictions` scores pooled across all four folds. All three configurations were evaluated with `valid_mask=false`.
+The GolfDB 4-fold evaluation uses the `best.pt` checkpoint from each fold. The PCE values in the table are calculated from the combined predictions of all four folds.
 
 | Configuration | Overall PCE (%) | PCE A (%) | PCE F (%) | 6-event PCE (%) | Detailed results |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -30,7 +30,7 @@ The GolfDB 4-fold evaluation uses the `best.pt` checkpoint from each fold. The P
 | RGB-heavy | **85.696** | **56.929** | 47.929 | 96.786 | [4-fold summary](result/dual_encoder_rgb_heavy/summary_eval_best.json) |
 | Pose-heavy | 85.214 | 53.786 | 47.643 | 96.714 | [4-fold summary](result/dual_encoder_pose_heavy/summary_eval_best.json) |
 
-The 6-event PCE corresponds to `PCE_6_no_AF`, which excludes events A and F. Per-fold results are available in the `folds` field of each summary JSON.
+The 6-event PCE corresponds to `PCE_6_no_AF`, which excludes events A and F.
 
 ## Timing platform
 
@@ -55,7 +55,7 @@ The MMSTM fold 4 checkpoint is downloaded from the original checkpoint release.
 
 ### 1. Processing time per video
 
-The measurements use the same GolfDB video, ID 8, on GPU 0. Each value is the mean processing time per video within a separate group of 1, 5, or 10 runs. Model initialization and checkpoint loading are excluded. SwingNet uses the publicly released split 1 model; the MSTM reimplementation and MMSTM use their respective fold 4 models, which achieved the highest PCE among their folds.
+The measurements use the same GolfDB video, ID 8, on GPU 0. Each value is the mean processing time per video within a separate group of 1, 5, or 10 runs. SwingNet uses the publicly released split 1 model; the MSTM reimplementation and MMSTM use their respective fold 4 models, which achieved the highest PCE among their folds.
 
 | Model and measurement | 1 run (ms/video) | 5 runs (ms/video) | 10 runs (ms/video) | Result JSON |
 | --- | ---: | ---: | ---: | --- |
