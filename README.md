@@ -1,6 +1,6 @@
 # MMSTM
 
-MMSTM aims to identify the frame at which each of eight key events occurs in a golf swing video. Because individual frames may lack the context needed to distinguish these events, the model combines features extracted from RGB frames and pose heatmaps derived from joint positions. A multi-scale temporal encoder then uses motion features computed at multiple strides to capture changes in the fused representation and localize each event.
+MMSTM aims to identify the frame at which each of eight key events occurs in a golf swing video. Changes in the golfer's visible posture and joint positions across neighboring frames can help distinguish these events. The model combines features extracted from RGB frames and pose heatmaps derived from joint positions, then uses a multi-scale temporal encoder with motion features computed at multiple strides to localize each event.
 
 ## Checkpoints and pretrained weights
 
