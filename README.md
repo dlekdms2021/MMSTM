@@ -34,7 +34,11 @@ PCE 6개 이벤트는 A와 F를 제외한 `PCE_6_no_AF`입니다. fold별 수치
 
 ## 추가 실험
 
-실행 명령과 측정 범위는 [추가 실험 안내](additional_experiments/README.md)에 정리했습니다. 결과 JSON은 Git에 포함되어 있습니다. SwingNet·MSTM 측정용 가중치와 stride `{6,8,10}`의 fold별 `best.pt`는 [추가 실험 Release](https://github.com/dlekdms2021/MMSTM/releases/tag/additional-experiments-v1)에서 제공하며, 다운로드 방법도 안내 문서에 있습니다.
+실행 명령과 측정 범위는 [추가 실험 안내](additional_experiments/README.md)에 정리했습니다. 결과 JSON은 Git에 포함되어 있습니다. SwingNet·MSTM 측정용 가중치와 stride `{6,8,10}`의 fold별 `best.pt`는 [추가 실험 Release](https://github.com/dlekdms2021/MMSTM/releases/tag/additional-experiments-v1)에서 제공합니다. 저장소 루트에서 다음 명령으로 추가 실험에 사용한 가중치 8개를 지정된 경로에 내려받고 해시를 검증합니다. MMSTM fold 4 파일은 기존 체크포인트 Release에서 가져옵니다.
+
+```bash
+python scripts/release_assets.py --manifest additional_experiments/release_assets.json download
+```
 
 ### 1. 영상당 처리 시간
 
