@@ -1,8 +1,6 @@
 # MMSTM
 
-GolfDB의 RGB 프레임과 RTMPose 관절 히트맵을 결합하여 골프 스윙의 8개 이벤트를 검출합니다. `code/`에는 학습·평가 코드가 있고, `result/`에는 세 모델 설정의 4-fold 평가 결과가 있습니다.
-
-영상당 처리 시간 비교와 motion stride `{6,8,10}` 교체 실험은 [추가 실험 안내](additional_experiments/README.md)에 정리했습니다. 실행 스크립트와 로컬 결과는 `additional_experiments/`에 있습니다.
+MMSTM의 목표는 골프 스윙 영상에서 8개 주요 이벤트가 발생하는 프레임을 정확히 찾는 것입니다. 이벤트 경계에서는 자세와 움직임의 변화가 미세하며, 영상의 외형과 관절 움직임이 서로 다른 단서를 제공합니다. 이를 위해 RGB 프레임과 RTMPose 관절 정보를 결합하고, 여러 시간 간격의 움직임을 함께 분석합니다.
 
 ## 체크포인트와 가중치
 
@@ -24,15 +22,42 @@ python scripts/release_assets.py download --stage dual_encoder_rgb_heavy --skip-
 
 ## 평가 결과
 
-각 설정의 결과는 다음 파일에서 확인할 수 있습니다.
+GolfDB 4-fold 평가에서 각 fold의 `best.pt`를 사용했습니다. 아래 PCE는 네 fold의 예측을 합친 `micro_from_predictions` 값이며, 세 설정 모두 `valid_mask=false`로 평가했습니다.
 
-| 설정 | 4-fold 요약 | fold별 결과 |
-| --- | --- | --- |
-| RGB·Pose 동일 비중 | [요약](result/dual_encoder/summary_eval_best.json) | `result/dual_encoder/fold_<n>/eval_best_{metrics.json,predictions.csv}` |
-| RGB 우세 | [요약](result/dual_encoder_rgb_heavy/summary_eval_best.json) | `result/dual_encoder_rgb_heavy/fold_<n>/eval_best_{metrics.json,predictions.csv}` |
-| Pose 우세 | [요약](result/dual_encoder_pose_heavy/summary_eval_best.json) | `result/dual_encoder_pose_heavy/fold_<n>/eval_best_{metrics.json,predictions.csv}` |
+| 설정 | PCE 전체 (%) | PCE A (%) | PCE F (%) | PCE 6개 이벤트 (%) | MAE (프레임) | 상세 결과 |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| RGB·Pose 동일 비중 | 85.554 | 53.929 | 49.286 | 96.869 | 3.047 | [4-fold 요약](result/dual_encoder/summary_eval_best.json) |
+| RGB 우세 | **85.696** | **56.929** | 47.929 | 96.786 | **2.795** | [4-fold 요약](result/dual_encoder_rgb_heavy/summary_eval_best.json) |
+| Pose 우세 | 85.214 | 53.786 | 47.643 | 96.714 | 2.808 | [4-fold 요약](result/dual_encoder_pose_heavy/summary_eval_best.json) |
 
-요약 파일의 `micro_from_predictions`가 네 fold의 예측을 합친 지표입니다. `use_valid_mask`는 평가 설정을 나타냅니다. 보고된 값은 각 fold의 검증 영상에서 best checkpoint를 선택해 평가한 결과입니다.
+PCE 6개 이벤트는 A와 F를 제외한 `PCE_6_no_AF`입니다. 전체 PCE와 MAE는 각각 높을수록, 낮을수록 좋습니다. fold별 수치는 각 요약 JSON의 `folds` 항목에 있습니다.
+
+## 추가 실험
+
+실행 명령과 측정 범위는 [추가 실험 안내](additional_experiments/README.md)에 정리했습니다. 결과 JSON은 Git에 포함되어 있습니다. SwingNet·MSTM 측정용 가중치와 stride `{6,8,10}`의 fold별 `best.pt`는 [추가 실험 Release](https://github.com/dlekdms2021/MMSTM/releases/tag/additional-experiments-v1)에서 제공하며, 다운로드 방법도 안내 문서에 있습니다.
+
+### 1. 영상당 처리 시간
+
+GolfDB 영상 ID 8 한 개를 GPU 0에서 10회 측정한 평균입니다. 모델 초기화와 체크포인트 로딩은 제외했습니다. SwingNet은 공개 split 1 모델, MSTM 재구현과 MMSTM은 각자 최고 PCE인 fold 4 모델을 사용했습니다.
+
+| 모델·측정 경로 | Pose 추출 (ms) | 모델 추론 (ms) | 영상당 총 시간 (ms) | 결과 JSON |
+| --- | ---: | ---: | ---: | --- |
+| SwingNet (RGB) | — | 23.7 | 42.4 | [모델 처리 시간](additional_experiments/results/model_timing.json) |
+| MSTM 재구현 (RGB) | — | 35.6 | 52.2 | [모델 처리 시간](additional_experiments/results/model_timing.json) |
+| MMSTM (저장된 Pose JSON) | — | 67.7 | 87.8 | [모델 처리 시간](additional_experiments/results/model_timing.json) |
+| MMSTM (MP4에서 Pose 직접 추출) | 3,011.4 | 83.0 | 3,127.9 | [Pose 포함 직접 측정](additional_experiments/results/online_pose_timing.json) |
+
+총 시간에는 영상 디코딩과 전처리가 포함됩니다. 마지막 행은 RTMPose 추출을 실제로 포함한 별도 파이프라인 측정입니다. 영상 ID 8은 SwingNet의 로컬 split 1 학습 목록에 포함되므로 이 표는 **처리 시간 비교**이며 정확도 비교가 아닙니다.
+
+### 2. Motion stride `{6,8,10}` 교체
+
+RGB 우세 모델의 stride 세트를 `{1,2,4}`에서 `{6,8,10}`으로 바꾸고 4개 fold를 각각 250 epoch 재학습했습니다. 두 결과 모두 `valid_mask=false`로 평가했습니다.
+
+| RGB 우세 설정 | PCE 전체 (%) | PCE A (%) | PCE F (%) | PCE 6개 이벤트 (%) | MAE (프레임) | 결과 JSON |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 기존 `{1,2,4}` | 85.696 | 56.929 | 47.929 | 96.786 | 2.795 | [기준 4-fold 요약](result/dual_encoder_rgb_heavy/summary_eval_best.json) |
+| 교체 `{6,8,10}` | 84.295 | 50.071 | 45.643 | 96.440 | 3.126 | [추가 실험 4-fold 요약](additional_experiments/results/strides_6_8_10/evaluation/summary_eval_best.json) |
+| 변화 (교체 − 기존) | −1.402%p | −6.857%p | −2.286%p | −0.345%p | +0.331 | [비교 요약](additional_experiments/results/strides_6_8_10/comparison_no_valid_mask.json) |
 
 ## 데이터 배치와 평가 실행
 

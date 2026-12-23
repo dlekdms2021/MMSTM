@@ -1,0 +1,55 @@
+{
+  "repository": "dlekdms2021/MMSTM",
+  "tag": "additional-experiments-v1",
+  "assets": [
+    {
+      "asset_name": "swingnet_split1_1800.pth.tar",
+      "path": "weights/swingnet_split1_1800.pth.tar",
+      "size_bytes": 63280059,
+      "sha256": "6331e303a9e86d0c19f183899f958bf2a71cf5a7070d46899e25e1ac877b23d4"
+    },
+    {
+      "asset_name": "mstm_fold4_temporal_best.pt",
+      "path": "weights/mstm_fold4_temporal_best.pt",
+      "size_bytes": 164863420,
+      "sha256": "2f098512b6f36e7e4f93c8f32606bbbea5bbf52df68304b93054f165c6cc086d"
+    },
+    {
+      "asset_name": "mstm_fold4_feature_final.pt",
+      "path": "weights/mstm_fold4_feature_final.pt",
+      "size_bytes": 29823018,
+      "sha256": "1478adcdd1ccb61b4c0ba2c155a717ea07459900ce8859b3e468db054be85800"
+    },
+    {
+      "asset_name": "dual_encoder_rgb_heavy_fold_4_best.pt",
+      "release_tag": "golfdb-best-checkpoints-v1",
+      "path": "weights/mmstm_rgb_heavy_fold4_best.pt",
+      "size_bytes": 1271380702,
+      "sha256": "2461ba2dd396c4506da027239e6b85e11aa082db0527ffe589ee11838ac58fcd"
+    },
+    {
+      "asset_name": "stride_6_8_10_fold_1_best.pt",
+      "path": "additional_experiments/results/strides_6_8_10/checkpoints/fold_1/best.pt",
+      "size_bytes": 1271346974,
+      "sha256": "7765e3d5c259536da498093f3c60bc3f6eb9c7845f1087c12393f75729c0e13e"
+    },
+    {
+      "asset_name": "stride_6_8_10_fold_2_best.pt",
+      "path": "additional_experiments/results/strides_6_8_10/checkpoints/fold_2/best.pt",
+      "size_bytes": 1271492382,
+      "sha256": "7d14b4a21d10254558f86bc3ba8b841a8697e3d101ef778b7fe95f0981f9b86c"
+    },
+    {
+      "asset_name": "stride_6_8_10_fold_3_best.pt",
+      "path": "additional_experiments/results/strides_6_8_10/checkpoints/fold_3/best.pt",
+      "size_bytes": 1271476574,
+      "sha256": "d3da167d66b530276b2ce040f19df1f1fa6433760c2f31db81452955cda9adee"
+    },
+    {
+      "asset_name": "stride_6_8_10_fold_4_best.pt",
+      "path": "additional_experiments/results/strides_6_8_10/checkpoints/fold_4/best.pt",
+      "size_bytes": 1271310942,
+      "sha256": "0eee817a39d0306b1025908a4b127e76ad135a620bc981f86c31c0548d96e246"
+    }
+  ]
+}

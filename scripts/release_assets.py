@@ -12,12 +12,12 @@ from urllib.request import Request, urlopen
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIFEST = ROOT / "release_assets.json"
+DEFAULT_MANIFEST = ROOT / "release_assets.json"
 CHUNK_SIZE = 8 * 1024 * 1024
 
 
-def load_manifest() -> dict:
-    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+def load_manifest(manifest_path: Path = DEFAULT_MANIFEST) -> dict:
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     names = [item["asset_name"] for item in manifest["assets"]]
     if len(names) != len(set(names)):
         raise ValueError("Duplicate release asset names")
@@ -40,6 +40,8 @@ def stage(manifest: dict, output_dir: Path) -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
     checksums = []
     for item in manifest["assets"]:
+        if item.get("release_tag", manifest["tag"]) != manifest["tag"]:
+            continue
         source = ROOT / item["path"]
         if not source.is_file() or source.stat().st_size != item["size_bytes"]:
             raise FileNotFoundError(f"Missing or wrong-sized release source: {source}")
@@ -78,7 +80,8 @@ def download(manifest: dict, stage_filter: str | None, skip_weights: bool) -> No
         temporary = destination.with_name(destination.name + ".download")
         if temporary.exists():
             raise FileExistsError(f"Remove the incomplete download before retrying: {temporary}")
-        url = f"https://github.com/{repository}/releases/download/{quote(tag)}/{quote(item['asset_name'])}"
+        item_tag = item.get("release_tag", tag)
+        url = f"https://github.com/{repository}/releases/download/{quote(item_tag)}/{quote(item['asset_name'])}"
         request = Request(url, headers={"User-Agent": "MMSTM-release-downloader"})
         digest = hashlib.sha256()
         size = 0
@@ -99,6 +102,8 @@ def download(manifest: dict, stage_filter: str | None, skip_weights: bool) -> No
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST,
+                        help="Release asset manifest (default: release_assets.json)")
     subcommands = parser.add_subparsers(dest="command", required=True)
     stage_parser = subcommands.add_parser("stage", help="Create release asset links without copying large files")
     stage_parser.add_argument("--output-dir", type=Path, default=Path("/tmp/mmstm-release-assets"))
@@ -106,7 +111,7 @@ def main() -> None:
     download_parser.add_argument("--stage", choices=["dual_encoder", "dual_encoder_rgb_heavy", "dual_encoder_pose_heavy"])
     download_parser.add_argument("--skip-weights", action="store_true")
     args = parser.parse_args()
-    manifest = load_manifest()
+    manifest = load_manifest(args.manifest)
     if args.command == "stage":
         stage(manifest, args.output_dir)
     else:

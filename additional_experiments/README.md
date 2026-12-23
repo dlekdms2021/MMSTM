@@ -1,6 +1,6 @@
 # MMSTM 추가 실험
 
-이 폴더는 영상당 처리 시간 비교와 motion stride `{1,2,4}`를 `{6,8,10}`으로 바꾼 재학습 실험을 담습니다. 모든 명령은 이 폴더에서 실행합니다. Git에는 코드와 결과 JSON만 포함합니다. 학습 체크포인트, 예측 CSV, 입력 영상과 기타 대용량 파일은 로컬 `results/` 및 `../weights/`에 보관합니다.
+이 폴더는 영상당 처리 시간 비교와 motion stride `{1,2,4}`를 `{6,8,10}`으로 바꾼 재학습 실험을 담습니다. 모든 명령은 이 폴더에서 실행합니다. Git에는 코드와 결과 JSON만 포함합니다. 가중치와 각 fold의 `best.pt`는 [추가 실험 Release](https://github.com/dlekdms2021/MMSTM/releases/tag/additional-experiments-v1)에서 받습니다. `final.pt`, `latest.pt`, 예측 CSV와 입력 영상은 로컬에 보관합니다.
 
 | 실험 | 결과 | JSON |
 | --- | --- | --- |
@@ -12,7 +12,13 @@
 
 측정 영상은 GolfDB ID 8 한 개입니다. MMSTM과 MSTM은 각자 4-fold 평가에서 PCE가 가장 높은 fold 4를, SwingNet은 공개 split 1 체크포인트를 사용했습니다. 이 영상은 SwingNet의 로컬 `train_split_1.pkl`에 포함되므로 결과는 **처리 시간 비교**로만 사용합니다. 모델 초기화와 체크포인트 로딩 시간은 제외하고, 각 반복 그룹(1·5·10회)의 평균을 따로 기록합니다.
 
-사용한 가중치 복사본은 로컬 `../weights/`의 `swingnet_split1_1800.pth.tar`, `mstm_fold4_temporal_best.pt`, `mstm_fold4_feature_final.pt`, `mmstm_rgb_heavy_fold4_best.pt`입니다. MSTM 로더에는 temporal과 feature 파일이 모두 필요합니다. 이 추가 가중치는 현재 Git 및 기존 `release_assets.json`의 다운로드 목록에 포함되지 않습니다.
+사용한 가중치 복사본은 `../weights/`의 `swingnet_split1_1800.pth.tar`, `mstm_fold4_temporal_best.pt`, `mstm_fold4_feature_final.pt`, `mmstm_rgb_heavy_fold4_best.pt`입니다. MSTM 로더에는 temporal과 feature 파일이 모두 필요합니다. MMSTM fold 4 파일은 [기존 체크포인트 Release](https://github.com/dlekdms2021/MMSTM/releases/tag/golfdb-best-checkpoints-v1)의 동일한 파일을 재사용합니다.
+
+새 가중치와 stride 실험의 4개 `best.pt`를 내려받으려면 다음 명령을 사용합니다. 다운로드 스크립트는 파일 크기와 SHA-256을 검증하고 기존 파일이 정확히 같으면 건너뜁니다.
+
+```bash
+python ../scripts/release_assets.py --manifest release_assets.json download
+```
 
 Pose 추출 시간은 기존 RTMPose 환경(`mmpose==1.3.2`)에서 측정합니다:
 
