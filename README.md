@@ -51,11 +51,9 @@ GolfDB 영상 ID 8 한 개를 GPU 0에서 1회·5회·10회씩 각각 측정한 
 | MMSTM (저장된 Pose JSON) | 88.836 | 88.057 | 87.830 | [모델 처리 시간](additional_experiments/results/model_timing.json) |
 | MMSTM (MP4에서 Pose 직접 추출) | 3,064.952 | 3,105.664 | 3,127.896 | [Pose 포함 직접 측정](additional_experiments/results/online_pose_timing.json) |
 
-총 시간에는 영상 디코딩과 전처리가 포함됩니다. 마지막 행은 RTMPose 추출을 실제로 포함한 별도 파이프라인 측정입니다. 영상 ID 8은 SwingNet의 로컬 split 1 학습 목록에 포함되므로 이 표는 **처리 시간 비교**이며 정확도 비교가 아닙니다.
-
 ### 2. Motion stride `{6,8,10}` 교체
 
-RGB-heavy 모델의 stride 세트를 `{1,2,4}`에서 `{6,8,10}`으로 바꾸고 4개 fold를 각각 250 epoch 재학습했습니다. 두 결과 모두 `valid_mask=false`로 평가했습니다.
+RGB-heavy 모델의 stride 세트를 `{1,2,4}`에서 `{6,8,10}`으로 바꾸고 4개 fold를 각각 250 epoch 재학습했습니다.
 
 | RGB-heavy 설정 | PCE 전체 (%) | PCE A (%) | PCE F (%) | PCE 6개 이벤트 (%) | 결과 JSON |
 | --- | ---: | ---: | ---: | ---: | --- |
