@@ -12,7 +12,7 @@ GitHub의 일반 Git 파일 크기 제한 때문에 `best.pt` 12개와 사전학
 python scripts/release_assets.py download
 ```
 
-RGB 우세 모델의 체크포인트만 필요하면:
+RGB-heavy 모델의 체크포인트만 필요하면:
 
 ```bash
 python scripts/release_assets.py download --stage dual_encoder_rgb_heavy --skip-weights
@@ -24,13 +24,13 @@ python scripts/release_assets.py download --stage dual_encoder_rgb_heavy --skip-
 
 GolfDB 4-fold 평가에서 각 fold의 `best.pt`를 사용했습니다. 아래 PCE는 네 fold의 예측을 합친 `micro_from_predictions` 값이며, 세 설정 모두 `valid_mask=false`로 평가했습니다.
 
-| 설정 | PCE 전체 (%) | PCE A (%) | PCE F (%) | PCE 6개 이벤트 (%) | MAE (프레임) | 상세 결과 |
-| --- | ---: | ---: | ---: | ---: | ---: | --- |
-| RGB·Pose 동일 비중 | 85.554 | 53.929 | 49.286 | 96.869 | 3.047 | [4-fold 요약](result/dual_encoder/summary_eval_best.json) |
-| RGB 우세 | **85.696** | **56.929** | 47.929 | 96.786 | **2.795** | [4-fold 요약](result/dual_encoder_rgb_heavy/summary_eval_best.json) |
-| Pose 우세 | 85.214 | 53.786 | 47.643 | 96.714 | 2.808 | [4-fold 요약](result/dual_encoder_pose_heavy/summary_eval_best.json) |
+| 설정 | PCE 전체 (%) | PCE A (%) | PCE F (%) | PCE 6개 이벤트 (%) | 상세 결과 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| RGB·Pose 동일 비중 | 85.554 | 53.929 | 49.286 | 96.869 | [4-fold 요약](result/dual_encoder/summary_eval_best.json) |
+| RGB-heavy | **85.696** | **56.929** | 47.929 | 96.786 | [4-fold 요약](result/dual_encoder_rgb_heavy/summary_eval_best.json) |
+| Pose-heavy | 85.214 | 53.786 | 47.643 | 96.714 | [4-fold 요약](result/dual_encoder_pose_heavy/summary_eval_best.json) |
 
-PCE 6개 이벤트는 A와 F를 제외한 `PCE_6_no_AF`입니다. 전체 PCE와 MAE는 각각 높을수록, 낮을수록 좋습니다. fold별 수치는 각 요약 JSON의 `folds` 항목에 있습니다.
+PCE 6개 이벤트는 A와 F를 제외한 `PCE_6_no_AF`입니다. fold별 수치는 각 요약 JSON의 `folds` 항목에 있습니다.
 
 ## 추가 실험
 
@@ -38,26 +38,26 @@ PCE 6개 이벤트는 A와 F를 제외한 `PCE_6_no_AF`입니다. 전체 PCE와 
 
 ### 1. 영상당 처리 시간
 
-GolfDB 영상 ID 8 한 개를 GPU 0에서 10회 측정한 평균입니다. 모델 초기화와 체크포인트 로딩은 제외했습니다. SwingNet은 공개 split 1 모델, MSTM 재구현과 MMSTM은 각자 최고 PCE인 fold 4 모델을 사용했습니다.
+GolfDB 영상 ID 8 한 개를 GPU 0에서 1회·5회·10회씩 각각 측정한 영상당 평균입니다. 모델 초기화와 체크포인트 로딩은 제외했습니다. SwingNet은 공개 split 1 모델, MSTM 재구현과 MMSTM은 각자 최고 PCE인 fold 4 모델을 사용했습니다.
 
-| 모델·측정 경로 | Pose 추출 (ms) | 모델 추론 (ms) | 영상당 총 시간 (ms) | 결과 JSON |
+| 모델·측정 방식 | 1회 (ms/영상) | 5회 (ms/영상) | 10회 (ms/영상) | 결과 JSON |
 | --- | ---: | ---: | ---: | --- |
-| SwingNet (RGB) | — | 23.7 | 42.4 | [모델 처리 시간](additional_experiments/results/model_timing.json) |
-| MSTM 재구현 (RGB) | — | 35.6 | 52.2 | [모델 처리 시간](additional_experiments/results/model_timing.json) |
-| MMSTM (저장된 Pose JSON) | — | 67.7 | 87.8 | [모델 처리 시간](additional_experiments/results/model_timing.json) |
-| MMSTM (MP4에서 Pose 직접 추출) | 3,011.4 | 83.0 | 3,127.9 | [Pose 포함 직접 측정](additional_experiments/results/online_pose_timing.json) |
+| SwingNet | 42.987 | 42.384 | 42.395 | [모델 처리 시간](additional_experiments/results/model_timing.json) |
+| MSTM 재구현 | 53.601 | 52.457 | 52.199 | [모델 처리 시간](additional_experiments/results/model_timing.json) |
+| MMSTM (저장된 Pose JSON) | 88.836 | 88.057 | 87.830 | [모델 처리 시간](additional_experiments/results/model_timing.json) |
+| MMSTM (MP4에서 Pose 직접 추출) | 3,064.952 | 3,105.664 | 3,127.896 | [Pose 포함 직접 측정](additional_experiments/results/online_pose_timing.json) |
 
 총 시간에는 영상 디코딩과 전처리가 포함됩니다. 마지막 행은 RTMPose 추출을 실제로 포함한 별도 파이프라인 측정입니다. 영상 ID 8은 SwingNet의 로컬 split 1 학습 목록에 포함되므로 이 표는 **처리 시간 비교**이며 정확도 비교가 아닙니다.
 
 ### 2. Motion stride `{6,8,10}` 교체
 
-RGB 우세 모델의 stride 세트를 `{1,2,4}`에서 `{6,8,10}`으로 바꾸고 4개 fold를 각각 250 epoch 재학습했습니다. 두 결과 모두 `valid_mask=false`로 평가했습니다.
+RGB-heavy 모델의 stride 세트를 `{1,2,4}`에서 `{6,8,10}`으로 바꾸고 4개 fold를 각각 250 epoch 재학습했습니다. 두 결과 모두 `valid_mask=false`로 평가했습니다.
 
-| RGB 우세 설정 | PCE 전체 (%) | PCE A (%) | PCE F (%) | PCE 6개 이벤트 (%) | MAE (프레임) | 결과 JSON |
-| --- | ---: | ---: | ---: | ---: | ---: | --- |
-| 기존 `{1,2,4}` | 85.696 | 56.929 | 47.929 | 96.786 | 2.795 | [기준 4-fold 요약](result/dual_encoder_rgb_heavy/summary_eval_best.json) |
-| 교체 `{6,8,10}` | 84.295 | 50.071 | 45.643 | 96.440 | 3.126 | [추가 실험 4-fold 요약](additional_experiments/results/strides_6_8_10/evaluation/summary_eval_best.json) |
-| 변화 (교체 − 기존) | −1.402%p | −6.857%p | −2.286%p | −0.345%p | +0.331 | [비교 요약](additional_experiments/results/strides_6_8_10/comparison_no_valid_mask.json) |
+| RGB-heavy 설정 | PCE 전체 (%) | PCE A (%) | PCE F (%) | PCE 6개 이벤트 (%) | 결과 JSON |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 기존 `{1,2,4}` | 85.696 | 56.929 | 47.929 | 96.786 | [기준 4-fold 요약](result/dual_encoder_rgb_heavy/summary_eval_best.json) |
+| 교체 `{6,8,10}` | 84.295 | 50.071 | 45.643 | 96.440 | [추가 실험 4-fold 요약](additional_experiments/results/strides_6_8_10/evaluation/summary_eval_best.json) |
+| 변화 (교체 − 기존) | −1.402%p | −6.857%p | −2.286%p | −0.345%p | [비교 요약](additional_experiments/results/strides_6_8_10/comparison_no_valid_mask.json) |
 
 ## 데이터 배치와 평가 실행
 
@@ -70,7 +70,7 @@ data/videos_160/<video_id>.mp4
 videos_160_body17_rtmpose_x_384x288_whole_image/predictions/<video_id>.json
 ```
 
-Python 환경에 PyTorch, torchvision, NumPy, pandas, OpenCV를 설치한 다음, 예를 들어 RGB 우세 모델을 평가하려면:
+Python 환경에 PyTorch, torchvision, NumPy, pandas, OpenCV를 설치한 다음, 예를 들어 RGB-heavy 모델을 평가하려면:
 
 ```bash
 cd code
