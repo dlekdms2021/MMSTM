@@ -32,6 +32,17 @@ The GolfDB 4-fold evaluation uses the `best.pt` checkpoint from each fold. The P
 
 The 6-event PCE corresponds to `PCE_6_no_AF`, which excludes events A and F. Per-fold results are available in the `folds` field of each summary JSON.
 
+## Timing platform
+
+The per-video processing times were measured on the following machine. All measurements used GPU 0 (`cuda:0`).
+
+| Component | Specification |
+| --- | --- |
+| CPU | Intel Core i9-10980XE (18 cores, 36 threads) |
+| GPU | 2 × NVIDIA RTX A5000 (24 GB VRAM each) |
+| System memory | 128 GB |
+| Operating system | Ubuntu 22.04.5 LTS |
+
 ## Additional experiments
 
 The [additional experiments guide](additional_experiments/README.md) describes the commands and measurement scope. Result JSON files are tracked in Git. Weights for the SwingNet and MSTM timing measurements and the fold-specific `best.pt` checkpoints for stride `{6,8,10}` are available in the [additional experiments release](https://github.com/dlekdms2021/MMSTM/releases/tag/additional-experiments-v1). From the repository root, download and verify the eight weights used in these experiments:
@@ -45,8 +56,6 @@ The MMSTM fold 4 checkpoint is downloaded from the original checkpoint release.
 ### 1. Processing time per video
 
 The measurements use the same GolfDB video, ID 8, on GPU 0. Each value is the mean processing time per video within a separate group of 1, 5, or 10 runs. Model initialization and checkpoint loading are excluded. SwingNet uses the publicly released split 1 model; the MSTM reimplementation and MMSTM use their respective fold 4 models, which achieved the highest PCE among their folds.
-
-Timing platform: Intel Core i9-10980XE CPU (18 cores, 36 threads), 128 GB system RAM, and two NVIDIA RTX A5000 GPUs (24 GB VRAM each) running Ubuntu 22.04.5 LTS. All timing measurements used only GPU 0 (`cuda:0`).
 
 | Model and measurement | 1 run (ms/video) | 5 runs (ms/video) | 10 runs (ms/video) | Result JSON |
 | --- | ---: | ---: | ---: | --- |
